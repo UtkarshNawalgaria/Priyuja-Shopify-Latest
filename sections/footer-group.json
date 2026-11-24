@@ -14,16 +14,23 @@
     "priyuja-footer": {
       "type": "priyuja-footer",
       "settings": {
-        "mumbai_label": "Mumbai Office",
-        "mumbai_address": "B-39, 2nd Floor, Flameproof House, Veera Desai Industrial Estate, New Link Road, Andheri West, Mumbai, Maharashtra 400053",
-        "mumbai_hours": "",
+        "mumbai_label": "Mumbai store",
+        "mumbai_address": "201, Mohan Niwas, 26/28 Old Hanuman Lane, Kalbadevi, Mumbai 400002",
+        "mumbai_hours": "Mon–Sat, 10 am – 8 pm",
         "mumbai_gst": "27AADCO1764H1ZE",
-        "varanasi_label": "Varanasi Store",
+        "varanasi_label": "Varanasi store",
         "varanasi_address": "D 47/195, 1st Floor, Ramapura, Luxa Rd, Opp PDR Mall, Varanasi, Uttar Pradesh 221010",
-        "varanasi_hours": "Mon–Sat, 10 AM – 8 PM",
+        "varanasi_hours": "Mon–Sat, 10 am – 8 pm",
         "varanasi_gst": "09AADCO1764H1ZC",
         "brand_name": "Priyuja",
-        "copyright_text": "Powered by Olivecloud"
+        "copyright_text": "Powered by Olivecloud",
+        "logo": "shopify://shop_images/priyuja-logo.png",
+        "tagline": "Banarasi sarees for boutiques and saree shops, from Varanasi and Mumbai.",
+        "legal_name": "The Nawalgaria Collective Pvt Ltd",
+        "instagram": "@priyujafashion",
+        "mumbai_phone": "+91 91120 44277",
+        "varanasi_phone": "+91 99215 44277",
+        "varanasi_url": "/pages/best-banarasi-saree-shop-in-varanasi"
       }
     }
   },

@@ -1,193 +1,39 @@
+{%- liquid
+  assign s = section.settings
+  assign title = s.h2_line1 | append: ' ' | append: s.h2_line2 | strip
+-%}
 <style>
-  #shopify-section-{{ section.id }} {
-    --cream: var(--priyuja-cream);
-    --maroon: var(--priyuja-maroon);
-    --maroon-light: var(--priyuja-maroon-light);
-    --gold: var(--priyuja-gold);
-    --gold-light: var(--priyuja-gold-light);
-    --dark: var(--priyuja-dark);
-    --text-mid: var(--priyuja-text-mid);
-    --text-light: var(--priyuja-text-light);
-    --font-heading: var(--priyuja-font-heading);
-    --font-body: var(--priyuja-font-body);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials {
-    background: var(--dark);
-    padding: 100px 48px;
-    font-family: var(--font-body);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__label {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 16px;
-    text-align: center;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__title {
-    font-family: var(--font-heading);
-    font-size: 44px;
-    font-weight: 400;
-    line-height: 1.2;
-    color: #fff;
-    margin: 0 0 60px;
-    text-align: center;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__title em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 32px 28px;
-    transition: transform 0.3s ease, background 0.3s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__card:hover {
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__stars {
-    color: var(--gold);
-    font-size: 16px;
-    margin-bottom: 16px;
-    letter-spacing: 2px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__quote {
-    font-size: 14px;
-    line-height: 1.8;
-    color: rgba(255, 255, 255, 0.75);
-    margin-bottom: 24px;
-    font-style: italic;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__author {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--maroon);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    font-weight: 600;
-    color: #fff;
-    flex-shrink: 0;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__name {
-    font-weight: 600;
-    color: #fff;
-    font-size: 14px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-testimonials__location {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.5);
-    margin-top: 2px;
-  }
-
-  @media (max-width: 1100px) {
-    #shopify-section-{{ section.id }} .priyuja-testimonials__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 768px) {
-    #shopify-section-{{ section.id }} .priyuja-testimonials {
-      padding: 60px 24px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-testimonials__title {
-      font-size: 32px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-testimonials__grid {
-      grid-template-columns: 1fr;
-    }
+  #shopify-section-{{ section.id }} .pj-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 40px; }
+  #shopify-section-{{ section.id }} .pj-quotes li { display: flex; flex-direction: column; gap: 20px; border-top: 1px solid var(--pj-line); padding-top: 24px; }
+  #shopify-section-{{ section.id }} .pj-quotes li:first-child { grid-column: span 2; }
+  #shopify-section-{{ section.id }} .pj-quotes blockquote { font-family: var(--pj-serif); font-weight: 500; font-size: 22px; line-height: 1.35; color: var(--pj-ink); }
+  #shopify-section-{{ section.id }} .pj-quotes li:first-child blockquote { font-size: 32px; line-height: 1.25; }
+  #shopify-section-{{ section.id }} .pj-quotes__who { display: block; font-size: 15px; font-weight: 500; color: var(--pj-ink); }
+  @media (max-width: 900px) {
+    #shopify-section-{{ section.id }} .pj-quotes { grid-template-columns: 1fr; gap: 32px; }
+    #shopify-section-{{ section.id }} .pj-quotes li:first-child { grid-column: auto; }
+    #shopify-section-{{ section.id }} .pj-quotes li:first-child blockquote { font-size: 24px; }
   }
 </style>
 
-<div class="priyuja-testimonials">
-  <div class="priyuja-testimonials__inner">
-    <div class="priyuja-testimonials__label reveal">{{ section.settings.section_label }}</div>
-    <h2 class="priyuja-testimonials__title reveal">
-      {{ section.settings.h2_line1 }}<br>
-      <em>{{ section.settings.h2_line2 }}</em>
-    </h2>
-
-    <div class="priyuja-testimonials__grid">
-      {%- for block in section.blocks -%}
-        <div class="priyuja-testimonials__card reveal" {{ block.shopify_attributes }}>
-          <div class="priyuja-testimonials__stars">
-            {%- assign star_count = block.settings.stars | plus: 0 -%}
-            {%- for i in (1..star_count) -%}&#9733;{%- endfor -%}
-          </div>
-          <div class="priyuja-testimonials__quote">"{{ block.settings.quote }}"</div>
-          <div class="priyuja-testimonials__author">
-            <div class="priyuja-testimonials__avatar">{{ block.settings.initials }}</div>
-            <div>
-              <div class="priyuja-testimonials__name">{{ block.settings.name }}</div>
-              <div class="priyuja-testimonials__location">{{ block.settings.location }}</div>
-            </div>
-          </div>
-        </div>
-      {%- endfor -%}
+<section class="pj pj-sec">
+  <div class="pj-wrap">
+    <div class="pj-head">
+      <div>
+        {%- if s.section_label != blank -%}<p class="pj-label">{{ s.section_label }}</p>{%- endif -%}
+        <h2 class="pj-d2">{{ title }}</h2>
+      </div>
     </div>
+    <ul class="pj-quotes">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <blockquote>{{ block.settings.quote }}</blockquote>
+          <p class="pj-meta"><span class="pj-quotes__who">{{ block.settings.name }}</span>{{ block.settings.location }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
   </div>
-</div>
-
-<script>
-  (function() {
-    var section = document.getElementById('shopify-section-{{ section.id }}');
-    if (!section) return;
-    var reveals = section.querySelectorAll('.reveal');
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(function(el, i) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-      el.style.transition = 'opacity 0.6s ease ' + (i * 0.1) + 's, transform 0.6s ease ' + (i * 0.1) + 's';
-      observer.observe(el);
-    });
-    var style = document.createElement('style');
-    style.textContent = '#shopify-section-{{ section.id }} .reveal.visible { opacity: 1 !important; transform: translateY(0) !important; }';
-    document.head.appendChild(style);
-  })();
-</script>
+</section>
 
 {% schema %}
 {
@@ -225,11 +71,21 @@
           "id": "stars",
           "label": "Star Rating",
           "options": [
-            { "value": "3", "label": "3 Stars" },
-            { "value": "4", "label": "4 Stars" },
-            { "value": "5", "label": "5 Stars" }
+            {
+              "value": "3",
+              "label": "3 Stars"
+            },
+            {
+              "value": "4",
+              "label": "4 Stars"
+            },
+            {
+              "value": "5",
+              "label": "5 Stars"
+            }
           ],
-          "default": "5"
+          "default": "5",
+          "info": "Not shown in the current design."
         },
         {
           "type": "textarea",
@@ -241,7 +97,8 @@
           "type": "text",
           "id": "initials",
           "label": "Reviewer Initials",
-          "default": "AB"
+          "default": "AB",
+          "info": "Not shown in the current design."
         },
         {
           "type": "text",

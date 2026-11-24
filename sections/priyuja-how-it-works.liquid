@@ -1,214 +1,43 @@
+{%- liquid
+  assign s = section.settings
+  assign title = s.h2_line1 | append: ' ' | append: s.h2_line2 | strip
+-%}
 <style>
-  #shopify-section-{{ section.id }} {
-    --cream: var(--priyuja-cream);
-    --maroon: var(--priyuja-maroon);
-    --maroon-light: var(--priyuja-maroon-light);
-    --gold: var(--priyuja-gold);
-    --gold-light: var(--priyuja-gold-light);
-    --gold-pale: var(--priyuja-gold-pale);
-    --dark: var(--priyuja-dark);
-    --text-mid: var(--priyuja-text-mid);
-    --text-light: var(--priyuja-text-light);
-    --font-heading: var(--priyuja-font-heading);
-    --font-body: var(--priyuja-font-body);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw {
-    background: #fff;
-    padding: 100px 48px;
-    font-family: var(--font-body);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    max-width: 1180px;
-    margin: 0 auto 60px;
-    gap: 40px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__label {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__title {
-    font-family: var(--font-heading);
-    font-size: 44px;
-    font-weight: 400;
-    line-height: 1.2;
-    color: var(--dark);
-    margin: 0;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__title em {
-    font-style: italic;
-    color: var(--maroon);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__descriptor {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--text-mid);
-    max-width: 360px;
-    text-align: right;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    max-width: 1180px;
-    margin: 0 auto;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__card {
-    background: var(--cream);
-    border-radius: 16px;
-    padding: 36px 28px;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__card-step {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    font-family: var(--font-heading);
-    font-size: 80px;
-    font-weight: 700;
-    color: rgba(107, 22, 40, 0.06);
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__card-icon {
-    font-size: 36px;
-    margin-bottom: 20px;
-    display: block;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__card-title {
-    font-family: var(--font-heading);
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--dark);
-    margin-bottom: 12px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__card-desc {
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--text-mid);
-    margin-bottom: 20px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hiw__card-detail {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--gold);
-    padding-top: 16px;
-    border-top: 1px solid rgba(196, 146, 42, 0.2);
-  }
-
-  @media (max-width: 1100px) {
-    #shopify-section-{{ section.id }} .priyuja-hiw__cards {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 768px) {
-    #shopify-section-{{ section.id }} .priyuja-hiw {
-      padding: 60px 24px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hiw__header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hiw__descriptor {
-      text-align: left;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hiw__title {
-      font-size: 32px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hiw__cards {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
+  #shopify-section-{{ section.id }} .pj-steps { display: grid; grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, minmax(0, 1fr)); position: relative; }
+  #shopify-section-{{ section.id }} .pj-steps::before { content: ''; position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: var(--pj-line-2); }
+  #shopify-section-{{ section.id }} .pj-steps li { position: relative; padding-right: 40px; }
+  #shopify-section-{{ section.id }} .pj-steps .pj-tab { position: relative; margin-bottom: 32px; }
+  #shopify-section-{{ section.id }} .pj-steps .pj-h4 { margin-bottom: 8px; }
+  #shopify-section-{{ section.id }} .pj-steps .pj-meta { margin-top: 16px; }
+  @media (max-width: 900px) {
+    #shopify-section-{{ section.id }} .pj-steps { grid-template-columns: 1fr; gap: 32px; }
+    #shopify-section-{{ section.id }} .pj-steps::before { display: none; }
+    #shopify-section-{{ section.id }} .pj-steps li { padding-right: 0; }
+    #shopify-section-{{ section.id }} .pj-steps .pj-tab { margin-bottom: 16px; }
   }
 </style>
 
-<div class="priyuja-hiw" id="how-it-works">
-  <div class="priyuja-hiw__header reveal">
-    <div>
-      <div class="priyuja-hiw__label">{{ section.settings.section_label }}</div>
-      <h2 class="priyuja-hiw__title">
-        {{ section.settings.h2_line1 }}<br>
-        <em>{{ section.settings.h2_line2 }}</em>
-      </h2>
-    </div>
-    {%- if section.settings.descriptor != blank -%}
-      <p class="priyuja-hiw__descriptor">{{ section.settings.descriptor }}</p>
-    {%- endif -%}
-  </div>
-
-  <div class="priyuja-hiw__cards">
-    {%- for block in section.blocks -%}
-      {%- assign step_num = forloop.index | prepend: '0' | slice: -2, 2 -%}
-      <div class="priyuja-hiw__card reveal" {{ block.shopify_attributes }}>
-        <div class="priyuja-hiw__card-step">{{ step_num }}</div>
-        <span class="priyuja-hiw__card-icon">{{ block.settings.icon }}</span>
-        <div class="priyuja-hiw__card-title">{{ block.settings.title }}</div>
-        <div class="priyuja-hiw__card-desc">{{ block.settings.description }}</div>
-        {%- if block.settings.detail != blank -%}
-          <div class="priyuja-hiw__card-detail">{{ block.settings.detail }}</div>
-        {%- endif -%}
+<section class="pj pj-sec" id="how-it-works">
+  <div class="pj-wrap">
+    <div class="pj-head">
+      <div>
+        {%- if s.section_label != blank -%}<p class="pj-label">{{ s.section_label }}</p>{%- endif -%}
+        <h2 class="pj-d2">{{ title }}</h2>
       </div>
-    {%- endfor -%}
+      {%- if s.descriptor != blank -%}<p class="pj-body">{{ s.descriptor }}</p>{%- endif -%}
+    </div>
+    <ol class="pj-steps">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <span class="pj-tab">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <h3 class="pj-h4">{{ block.settings.title }}</h3>
+          <p class="pj-small">{{ block.settings.description }}</p>
+          {%- if block.settings.detail != blank -%}<p class="pj-meta">{{ block.settings.detail }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
   </div>
-</div>
-
-<script>
-  (function() {
-    var section = document.getElementById('shopify-section-{{ section.id }}');
-    if (!section) return;
-    var reveals = section.querySelectorAll('.reveal');
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(function(el, i) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-      el.style.transition = 'opacity 0.6s ease ' + (i * 0.1) + 's, transform 0.6s ease ' + (i * 0.1) + 's';
-      observer.observe(el);
-    });
-    var style = document.createElement('style');
-    style.textContent = '#shopify-section-{{ section.id }} .reveal.visible { opacity: 1 !important; transform: translateY(0) !important; }';
-    document.head.appendChild(style);
-  })();
-</script>
+</section>
 
 {% schema %}
 {
@@ -251,7 +80,8 @@
           "type": "text",
           "id": "icon",
           "label": "Icon (emoji)",
-          "default": "💬"
+          "default": "💬",
+          "info": "Not shown in the current design. Steps are numbered automatically."
         },
         {
           "type": "text",

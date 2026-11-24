@@ -12,18 +12,18 @@
     "priyuja-hero": {
       "type": "priyuja-hero",
       "settings": {
-        "eyebrow": "Wholesale Sarees — Direct from Varanasi & Mumbai",
-        "h1_line1": "Curated Sarees for",
-        "h1_line2": "Discerning Boutiques",
-        "h1_line3": "Across India",
-        "description": "Three generations of textile expertise, now serving boutique owners with handpicked wholesale sarees. Browse via video call, order with confidence, receive within 24 hours.",
+        "eyebrow": "Wholesale Banarasi sarees from Varanasi and Mumbai",
+        "h1_line1": "Banarasi sarees for your boutique,",
+        "h1_line2": "straight from Varanasi",
+        "h1_line3": "",
+        "description": "Three generations in the saree trade. See the whole collection on a video call, order from 15 pieces in any mix of designs, and get it dispatched within 24 hours.",
         "primary_cta_text": "Start on WhatsApp",
-        "primary_cta_url": "https://wa.me/919921544277?text=Hi%20Priyuja%2C%20I%27m%20a%20boutique%20owner%20and%20I%27d%20like%20to%20explore%20your%20wholesale%20collection.",
-        "secondary_cta_text": "See How It Works",
+        "primary_cta_url": "https://wa.me/919112044277?text=Hi%20Priyuja%2C%20I%27m%20a%20boutique%20owner%20and%20I%27d%20like%20to%20explore%20your%20wholesale%20collection.",
+        "secondary_cta_text": "How ordering works",
         "secondary_cta_url": "#how-it-works",
         "hero_image": "shopify://shop_images/1_e25d13d2-98a6-4900-ba4b-cd4eefb67cde.png",
-        "image_tag_origin": "Handpicked from",
-        "image_tag_name": "Varanasi & Mumbai",
+        "image_tag_origin": "Handpicked",
+        "image_tag_name": "From the looms of Varanasi and our Mumbai counter",
         "stat_1_number": "20+",
         "stat_1_label": "Years of Legacy",
         "stat_2_number": "500+",
@@ -38,41 +38,41 @@
         "trust-1": {
           "type": "trust_item",
           "settings": {
-            "icon": "🏭",
-            "text_bold": "Varanasi",
-            "text_rest": "Manufacturing and Wholesale"
+            "icon": "",
+            "text_bold": "20+",
+            "text_rest": "Years in textiles"
           }
         },
         "trust-2": {
           "type": "trust_item",
           "settings": {
-            "icon": "⚡",
-            "text_bold": "24-Hour",
-            "text_rest": "Dispatch Guarantee"
+            "icon": "",
+            "text_bold": "500+",
+            "text_rest": "Boutiques served"
           }
         },
         "trust-3": {
           "type": "trust_item",
           "settings": {
-            "icon": "👨‍👩‍👦",
-            "text_bold": "3 Generations",
-            "text_rest": "of Textile Expertise"
+            "icon": "",
+            "text_bold": "24 hr",
+            "text_rest": "Dispatch after payment"
           }
         },
         "trust-4": {
           "type": "trust_item",
           "settings": {
-            "icon": "📹",
-            "text_bold": "Free Video Call",
-            "text_rest": "— No Showroom Visit"
+            "icon": "",
+            "text_bold": "Free video call",
+            "text_rest": "No showroom visit needed"
           }
         },
         "trust-5": {
           "type": "trust_item",
           "settings": {
-            "icon": "📋",
-            "text_bold": "GST Registered",
-            "text_rest": "— 27AADCO1764H1ZE"
+            "icon": "",
+            "text_bold": "GST registered",
+            "text_rest": "27AADCO1764H1ZE"
           }
         }
       },
@@ -91,29 +91,29 @@
         "pillar-1": {
           "type": "pillar",
           "settings": {
-            "title": "Direct Sourcing",
+            "title": "Direct sourcing",
             "description": "Personal relationships with master weavers and handloom units in Varanasi"
           }
         },
         "pillar-2": {
           "type": "pillar",
           "settings": {
-            "title": "Quality Assurance",
-            "description": "Every piece inspected before it reaches your boutique"
+            "title": "Every piece inspected",
+            "description": "Checked by hand before it is packed for your boutique"
           }
         },
         "pillar-3": {
           "type": "pillar",
           "settings": {
-            "title": "Fair Pricing",
-            "description": "Manufacturer-direct pricing with no middleman markups"
+            "title": "Manufacturer pricing",
+            "description": "No middleman markup between the loom and your shop"
           }
         },
         "pillar-4": {
           "type": "pillar",
           "settings": {
-            "title": "Business Partnership",
-            "description": "We grow when you grow — dedicated support for your success"
+            "title": "A partner, not a catalogue",
+            "description": "Dedicated support as your boutique grows"
           }
         }
       },
@@ -124,16 +124,16 @@
         "pillar-4"
       ],
       "settings": {
-        "section_label": "Our Story",
-        "h2_line1": "A Legacy Woven in",
-        "h2_line2": "Tradition & Trust",
-        "paragraph_1": "For over two decades, the Nawalgaria family has been at the heart of India's textile trade. What began as a small operation in the bustling markets of Varanasi has grown into a trusted wholesale network serving hundreds of boutiques across India.",
-        "paragraph_2": "Founded by Anvi and Rama Nawalgaria, Priyuja brings three generations of textile knowledge to every piece we curate. We personally visit the looms and workshops of Varanasi, selecting only the finest weaves that meet our exacting standards.",
-        "paragraph_3": "Today, with our own store in Varanasi and our sales base in Mumbai, we serve boutique owners who value quality, authenticity, and a partner who understands the business of beautiful sarees.",
+        "section_label": "Our story",
+        "h2_line1": "A family in the saree trade",
+        "h2_line2": "for over twenty years",
+        "paragraph_1": "For over two decades the Nawalgaria family has worked at the heart of India’s textile trade. What began as a small operation in the markets of Varanasi is now a wholesale network serving hundreds of boutiques across India.",
+        "paragraph_2": "Priyuja was founded by Sharad Nawalgaria, and his daughter Anvi Nawalgaria now carries it into the next generation. We visit the looms and workshops of Varanasi ourselves and pick only the weaves that meet our standard.",
+        "paragraph_3": "Today we run our own store in Varanasi and a store in Kalbadevi, Mumbai, serving boutique owners who want quality, authenticity and a supplier who understands their business.",
         "main_image": "shopify://shop_images/DSC_0238.jpg",
         "accent_image": "shopify://shop_images/IMG-20161104-WA0001.jpg",
         "badge_number": "20+",
-        "badge_label": "Years in Textiles"
+        "badge_label": "years in textiles"
       }
     },
     "priyuja-how-it-works": {
@@ -142,37 +142,37 @@
         "step-1": {
           "type": "step",
           "settings": {
-            "icon": "💬",
-            "title": "Connect on WhatsApp",
-            "description": "Send us a message and tell us about your boutique, your customer base, and the styles you're looking for.",
-            "detail": "Response within 30 minutes during business hours"
+            "icon": "",
+            "title": "Message us on WhatsApp",
+            "description": "Tell us about your boutique, your customers and the styles you’re looking for.",
+            "detail": "Reply within 30 minutes in business hours"
           }
         },
         "step-2": {
           "type": "step",
           "settings": {
-            "icon": "📹",
-            "title": "Browse via Video Call",
-            "description": "We'll schedule a video call where you can see our entire collection live — ask questions, compare fabrics, and select pieces.",
-            "detail": "No showroom visit required"
+            "icon": "",
+            "title": "Browse on a video call",
+            "description": "See the full collection live, ask questions, compare fabrics and pick your pieces.",
+            "detail": "No showroom visit needed"
           }
         },
         "step-3": {
           "type": "step",
           "settings": {
-            "icon": "✅",
-            "title": "Confirm & Pay",
-            "description": "Finalize your selection, confirm quantities, and complete payment. First order MOQ is just 15 pieces — mix and match any designs.",
-            "detail": "Advance payment • No COD"
+            "icon": "",
+            "title": "Confirm and pay",
+            "description": "Finalise quantities and pay. First order is 15 pieces, in any mix of designs.",
+            "detail": "Advance payment, no COD"
           }
         },
         "step-4": {
           "type": "step",
           "settings": {
-            "icon": "🚚",
-            "title": "24-Hour Dispatch",
-            "description": "Your order is carefully packed and dispatched within 24 hours of payment confirmation. Pan-India delivery to your doorstep.",
-            "detail": "Tracked shipping • Pan-India delivery"
+            "icon": "",
+            "title": "Dispatched in 24 hours",
+            "description": "Packed and sent within 24 hours of payment, delivered anywhere in India.",
+            "detail": "Tracked, pan-India delivery"
           }
         }
       },
@@ -183,10 +183,10 @@
         "step-4"
       ],
       "settings": {
-        "section_label": "The Process",
-        "h2_line1": "How Ordering",
-        "h2_line2": "Works",
-        "descriptor": "From your first WhatsApp message to doorstep delivery — our streamlined process is designed for busy boutique owners."
+        "section_label": "How ordering works",
+        "h2_line1": "From one WhatsApp message",
+        "h2_line2": "to sarees at your door",
+        "descriptor": "Four steps, planned around a boutique owner who can’t leave the counter."
       }
     },
     "priyuja-collections": {
@@ -197,9 +197,10 @@
           "settings": {
             "image": "shopify://shop_images/banarasi_silk_sarees.webp",
             "origin": "Varanasi, Uttar Pradesh",
-            "name": "Banarasi Silk Sarees",
+            "name": "Banarasi silk sarees",
             "price": "",
-            "url": ""
+            "url": "",
+            "tab": "All weaves"
           }
         },
         "col-2": {
@@ -207,9 +208,10 @@
           "settings": {
             "image": "shopify://shop_images/Purple_and_golden_Khaddi_Georgette_Saree.jpg",
             "origin": "Varanasi, Uttar Pradesh",
-            "name": "Georgette Sarees",
+            "name": "Georgette",
             "price": "",
-            "url": ""
+            "url": "/pages/banarasi-georgette-saree-wholesaler",
+            "tab": "04"
           }
         },
         "col-3": {
@@ -217,9 +219,10 @@
           "settings": {
             "image": "shopify://shop_images/WhatsApp_Image_2026-08-12_at_5.50.06_PM.jpg",
             "origin": "Varanasi, Uttar Pradesh",
-            "name": "Organza Sarees",
+            "name": "Organza",
             "price": "",
-            "url": ""
+            "url": "/pages/banarasi-organza-saree-wholesaler",
+            "tab": "03"
           }
         },
         "col-4": {
@@ -227,9 +230,10 @@
           "settings": {
             "image": "shopify://shop_images/WhatsApp_Image_2026-08-19_at_14.19.01.jpg",
             "origin": "Varanasi, Uttar Pradesh",
-            "name": "Pure Tissue Silk",
+            "name": "Pure tissue silk",
             "price": "",
-            "url": ""
+            "url": "/pages/banarasi-tissue-saree-wholesaler",
+            "tab": "02"
           }
         },
         "col-5": {
@@ -237,26 +241,27 @@
           "settings": {
             "image": "shopify://shop_images/Pure_Handloom_Katan_Silk_Saree.jpg",
             "origin": "Varanasi, Uttar Pradesh",
-            "name": "Katan Silk Sarees",
+            "name": "Katan silk",
             "price": "",
-            "url": ""
+            "url": "/pages/katan-banarasi-silk-saree-wholesaler",
+            "tab": "01"
           }
         }
       },
       "block_order": [
         "col-1",
-        "col-2",
-        "col-3",
+        "col-5",
         "col-4",
-        "col-5"
+        "col-3",
+        "col-2"
       ],
       "settings": {
-        "section_label": "Our Collections",
-        "h2_line1": "Curated Collections",
-        "h2_line2": "for Every Boutique",
-        "subtitle": "From the handlooms of Varanasi to your boutique — each collection is handpicked for quality, design, and wholesale value.",
-        "cta_text": "View All Collections on WhatsApp",
-        "cta_url": "https://wa.me/919921544277?text=Hi%20Priyuja%2C%20I%27d%20like%20to%20see%20your%20full%20collection%20catalog."
+        "section_label": "Collections",
+        "h2_line1": "Woven in Varanasi,",
+        "h2_line2": "picked for boutique shelves",
+        "subtitle": "Each collection is handpicked for quality, design and wholesale value.",
+        "cta_text": "See every collection on WhatsApp",
+        "cta_url": "https://wa.me/919112044277?text=Hi%20Priyuja%2C%20I%27d%20like%20to%20see%20your%20full%20collection%20catalog."
       }
     },
     "priyuja-why-us": {
@@ -265,49 +270,49 @@
         "why-1": {
           "type": "reason",
           "settings": {
-            "icon": "🏭",
-            "title": "Direct Manufacturer Access",
-            "description": "Skip the middlemen. We source directly from master weavers in Varanasi, ensuring authentic products at the best wholesale prices."
+            "icon": "",
+            "title": "Direct from the weavers",
+            "description": "We source from master weavers in Varanasi, so you get authentic sarees at manufacturer prices."
           }
         },
         "why-2": {
           "type": "reason",
           "settings": {
-            "icon": "📹",
-            "title": "The Video Call Difference",
-            "description": "See every piece live before you buy. Our video call service lets you examine fabrics, colors, and craftsmanship from the comfort of your shop — no travel needed."
+            "icon": "",
+            "title": "See every piece on video",
+            "description": "Check fabric, colour and finish live from your shop before you buy. No travel needed."
           }
         },
         "why-3": {
           "type": "reason",
           "settings": {
-            "icon": "🔀",
-            "title": "No Set System",
-            "description": "Unlike traditional wholesalers, we don't force you into fixed sets. Mix and match any designs, fabrics, and price points to create the perfect inventory for your boutique."
+            "icon": "",
+            "title": "No fixed sets",
+            "description": "Mix and match any design, fabric and price point to build the range your customers want."
           }
         },
         "why-4": {
           "type": "reason",
           "settings": {
-            "icon": "⚡",
-            "title": "24-Hour Dispatch",
-            "description": "Time is money in retail. Once payment is confirmed, your order is packed and dispatched within 24 hours. No waiting, no delays, no excuses."
+            "icon": "",
+            "title": "Dispatched within 24 hours",
+            "description": "Once payment is confirmed, your order is packed and on its way within a day."
           }
         },
         "why-5": {
           "type": "reason",
           "settings": {
-            "icon": "🔄",
-            "title": "Effortless Reordering",
-            "description": "After your first order of 15 pieces, there's no minimum quantity. Restock bestsellers one piece at a time — perfect for testing new styles with minimal risk."
+            "icon": "",
+            "title": "Reorder a single piece",
+            "description": "After your first 15-piece order there’s no minimum. Restock bestsellers one at a time."
           }
         },
         "why-6": {
           "type": "reason",
           "settings": {
-            "icon": "🤝",
-            "title": "Business Support",
-            "description": "We're more than suppliers — we're partners. Get advice on trending styles, seasonal picks, and pricing strategies to help your boutique thrive."
+            "icon": "",
+            "title": "Advice when you want it",
+            "description": "Ask us about trending styles, seasonal picks and pricing for your market."
           }
         }
       },
@@ -321,8 +326,8 @@
       ],
       "settings": {
         "section_label": "Why Priyuja",
-        "h2_line1": "Why Boutiques Choose",
-        "h2_line2": "Priyuja"
+        "h2_line1": "Why boutiques",
+        "h2_line2": "buy from us"
       }
     },
     "priyuja-terms": {
@@ -331,69 +336,69 @@
         "term-1": {
           "type": "term_card",
           "settings": {
-            "icon": "📦",
-            "title": "Order Requirements",
-            "item_1_label": "First Order MOQ",
-            "item_1_text": "15 pieces minimum — mix and match any designs, no fixed sets",
-            "item_2_label": "Repeat Orders",
-            "item_2_text": "No minimum quantity — reorder even a single piece",
-            "item_3_label": "Pricing",
-            "item_3_text": "Starts from ₹1,000 per saree (varies by collection)",
-            "item_4_label": "Catalog",
-            "item_4_text": "Browse our full range via scheduled video call",
+            "icon": "",
+            "title": "Order",
             "item_5_label": "",
-            "item_5_text": ""
+            "item_5_text": "",
+            "item_1_label": "First order",
+            "item_1_text": "15 pieces, any mix of designs",
+            "item_2_label": "Repeat orders",
+            "item_2_text": "No minimum, even one piece",
+            "item_3_label": "Price",
+            "item_3_text": "From ₹1,000 a saree",
+            "item_4_label": "Catalogue",
+            "item_4_text": "Full range on a video call"
           }
         },
         "term-2": {
           "type": "term_card",
           "settings": {
-            "icon": "💳",
-            "title": "Payment Terms",
-            "item_1_label": "Payment Mode",
-            "item_1_text": "100% advance payment before dispatch",
-            "item_2_label": "COD",
-            "item_2_text": "Not available — advance payment only",
-            "item_3_label": "Methods",
-            "item_3_text": "Bank transfer (NEFT/RTGS), UPI, and online payment",
-            "item_4_label": "Invoice",
-            "item_4_text": "GST invoice provided with every order",
+            "icon": "",
+            "title": "Payment",
             "item_5_label": "",
-            "item_5_text": ""
+            "item_5_text": "",
+            "item_1_label": "Terms",
+            "item_1_text": "100% advance before dispatch",
+            "item_2_label": "COD",
+            "item_2_text": "Not available",
+            "item_3_label": "Methods",
+            "item_3_text": "NEFT, RTGS, UPI, online",
+            "item_4_label": "Invoice",
+            "item_4_text": "GST invoice with every order"
           }
         },
         "term-3": {
           "type": "term_card",
           "settings": {
-            "icon": "🚚",
-            "title": "Shipping & Delivery",
-            "item_1_label": "Dispatch Time",
-            "item_1_text": "Within 24 hours of payment confirmation",
-            "item_2_label": "Delivery",
-            "item_2_text": "Pan-India delivery via trusted courier partners",
-            "item_3_label": "Tracking",
-            "item_3_text": "Tracking details shared on WhatsApp after dispatch",
-            "item_4_label": "Packaging",
-            "item_4_text": "Secure packaging to ensure sarees arrive in perfect condition",
+            "icon": "",
+            "title": "Shipping",
             "item_5_label": "",
-            "item_5_text": ""
+            "item_5_text": "",
+            "item_1_label": "Dispatch",
+            "item_1_text": "Within 24 hours of payment",
+            "item_2_label": "Delivery",
+            "item_2_text": "Pan-India by courier",
+            "item_3_label": "Tracking",
+            "item_3_text": "Shared on WhatsApp",
+            "item_4_label": "Packing",
+            "item_4_text": "Sealed to arrive in perfect condition"
           }
         },
         "term-4": {
           "type": "term_card",
           "settings": {
-            "icon": "📋",
-            "title": "Business Details",
-            "item_1_label": "Registered As",
-            "item_1_text": "THE NAWALGARIA COLLECTIVE PVT LTD",
-            "item_2_label": "GST Number",
-            "item_2_text": "27AADCO1764H1ZE, 09AADCO1764H1ZC",
-            "item_3_label": "Location",
-            "item_3_text": "Mumbai & Varanasi",
-            "item_4_label": "Sourcing",
-            "item_4_text": "Varanasi, Uttar Pradesh",
+            "icon": "",
+            "title": "Company",
             "item_5_label": "",
-            "item_5_text": ""
+            "item_5_text": "",
+            "item_1_label": "Registered as",
+            "item_1_text": "The Nawalgaria Collective Pvt Ltd",
+            "item_2_label": "GSTIN",
+            "item_2_text": "27AADCO1764H1ZE, 09AADCO1764H1ZC",
+            "item_3_label": "Stores",
+            "item_3_text": "Varanasi and Mumbai",
+            "item_4_label": "Sourcing",
+            "item_4_text": "Varanasi, Uttar Pradesh"
           }
         }
       },
@@ -404,11 +409,11 @@
         "term-4"
       ],
       "settings": {
-        "section_label": "Business Terms",
-        "h2_line1": "Transparent Terms for",
-        "h2_line2": "Trusted Partnerships",
-        "intro": "We believe in clear, straightforward business terms. No hidden charges, no surprises — just honest wholesale partnerships built on mutual trust.",
-        "bottom_note": "<p><strong>Important:</strong> All prices are exclusive of GST (5% on sarees). Shipping charges are additional and depend on order weight and destination. For bulk orders above 50 pieces, special pricing is available — contact us on WhatsApp for a custom quote.</p>"
+        "section_label": "Business terms",
+        "h2_line1": "Wholesale terms,",
+        "h2_line2": "in full",
+        "intro": "Clear terms with no hidden charges.",
+        "bottom_note": "<p>Prices exclude GST (5% on sarees). Shipping is charged by weight and destination. Orders above 50 pieces get special pricing, so ask on WhatsApp for a quote.</p>"
       }
     },
     "priyuja-testimonials": {
@@ -484,9 +489,9 @@
         "testimonial-6"
       ],
       "settings": {
-        "section_label": "Testimonials",
-        "h2_line1": "Trusted by Boutiques",
-        "h2_line2": "Across India"
+        "section_label": "Boutique owners",
+        "h2_line1": "What our buyers say",
+        "h2_line2": ""
       }
     },
     "priyuja-cta": {
@@ -495,7 +500,7 @@
         "contact-1": {
           "type": "contact_detail",
           "settings": {
-            "label": "WhatsApp & Phone",
+            "label": "WhatsApp and phone",
             "value": "+91 91120 44277"
           }
         },
@@ -509,15 +514,15 @@
         "contact-3": {
           "type": "contact_detail",
           "settings": {
-            "label": "Office",
-            "value": "Mumbai, Maharashtra"
+            "label": "Mumbai store",
+            "value": "Kalbadevi, Mumbai 400002"
           }
         },
         "contact-4": {
           "type": "contact_detail",
           "settings": {
-            "label": "Dispatch From",
-            "value": "Varanasi & Mumbai"
+            "label": "Dispatch from",
+            "value": "Varanasi and Mumbai"
           }
         }
       },
@@ -528,21 +533,63 @@
         "contact-4"
       ],
       "settings": {
-        "section_label": "Get Started",
-        "h2_line1": "Ready to Stock",
-        "h2_line2": "Beautiful Sarees?",
-        "body": "Join 500+ boutique owners who trust Priyuja for authentic, wholesale sarees. Start with just 15 pieces — no fixed sets, no showroom visits, just great sarees delivered to your door.",
+        "section_label": "",
+        "h2_line1": "Start with 15 pieces,",
+        "h2_line2": "in any mix of designs",
+        "body": "Join 500+ boutique owners who buy from Priyuja. No fixed sets and no showroom visit, just sarees delivered to your door.",
         "primary_cta_text": "Start on WhatsApp",
-        "primary_cta_url": "https://wa.me/919921544277?text=Hi%20Priyuja%2C%20I%27m%20a%20boutique%20owner%20and%20I%27d%20like%20to%20place%20my%20first%20wholesale%20order.",
-        "secondary_cta_text": "Call Us Now",
-        "secondary_cta_url": "tel:+919921544277"
+        "primary_cta_url": "https://wa.me/919112044277?text=Hi%20Priyuja%2C%20I%27m%20a%20boutique%20owner%20and%20I%27d%20like%20to%20place%20my%20first%20wholesale%20order.",
+        "secondary_cta_text": "Call us",
+        "secondary_cta_url": "tel:+919112044277"
       }
     },
     "priyuja-whatsapp-float": {
       "type": "priyuja-whatsapp-float",
       "settings": {
-        "whatsapp_url": "https://wa.me/919921544277?text=Hi%20Priyuja%2C%20I%27m%20interested%20in%20your%20wholesale%20saree%20collection.",
+        "whatsapp_url": "https://wa.me/919112044277?text=Hi%20Priyuja%2C%20I%27m%20interested%20in%20your%20wholesale%20saree%20collection.",
         "tooltip_text": "Chat with us"
+      }
+    },
+    "priyuja-stores": {
+      "type": "priyuja-stores",
+      "blocks": {
+        "store-varanasi": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/best_wholesale_saree_store_in_varanasi.jpg",
+            "image_position": "object-position: 50% 50%",
+            "label": "Varanasi · weaving house and shop",
+            "name": "Priyuja Banaras, Luxa Road",
+            "description": "Sarees straight off our own looms. Retail and wholesale, and custom colours woven to order from our shade card.",
+            "address": "D 47/195, 1st Floor, Ramapura, Luxa Rd, opp. PDR Mall, Varanasi 221010",
+            "hours": "Mon–Sat, 10 am – 8 pm",
+            "phone": "+91 99215 44277",
+            "url": "/pages/best-banarasi-saree-shop-in-varanasi",
+            "link_text": "Visit the Varanasi store"
+          }
+        },
+        "store-mumbai": {
+          "type": "store",
+          "settings": {
+            "image_position": "object-position: 50% 12%",
+            "label": "Mumbai · wholesale counter",
+            "name": "Priyuja, Kalbadevi",
+            "description": "In the saree market Mumbai’s boutiques already walk through. Touch the stock before you buy, then carry it or ship it.",
+            "address": "201, Mohan Niwas, 26/28 Old Hanuman Lane, Kalbadevi, Mumbai 400002",
+            "hours": "Mon–Sat, 10 am – 8 pm",
+            "phone": "+91 91120 44277",
+            "link_text": "Visit the Mumbai store"
+          }
+        }
+      },
+      "block_order": [
+        "store-varanasi",
+        "store-mumbai"
+      ],
+      "settings": {
+        "section_label": "Our stores",
+        "heading": "Rather see it in person? Visit us in Varanasi or Mumbai",
+        "intro": "Both stores sell wholesale from 15 pieces. Walk in, or book a video call with either one."
       }
     }
   },
@@ -551,6 +598,7 @@
     "priyuja-trust-bar",
     "priyuja-legacy",
     "priyuja-how-it-works",
+    "priyuja-stores",
     "priyuja-collections",
     "priyuja-why-us",
     "priyuja-terms",

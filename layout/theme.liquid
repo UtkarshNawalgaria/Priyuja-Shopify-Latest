@@ -98,6 +98,7 @@
 
     {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'custom-style.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'priyuja-system.css' | asset_url | stylesheet_tag: preload: true }}
 
     <script>
       document.documentElement.className = document.documentElement.className.replace('no-js', 'js');

@@ -1,281 +1,83 @@
+{%- liquid
+  assign s = section.settings
+  assign title = s.h2_line1 | append: ' ' | append: s.h2_line2 | strip
+-%}
 <style>
-  #shopify-section-{{ section.id }} {
-    --cream: var(--priyuja-cream);
-    --maroon: var(--priyuja-maroon);
-    --maroon-light: var(--priyuja-maroon-light);
-    --maroon-deep: var(--priyuja-maroon-deep);
-    --gold: var(--priyuja-gold);
-    --gold-light: var(--priyuja-gold-light);
-    --dark: var(--priyuja-dark);
-    --text-mid: var(--priyuja-text-mid);
-    --text-light: var(--priyuja-text-light);
-    --font-heading: var(--priyuja-font-heading);
-    --font-body: var(--priyuja-font-body);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections {
-    background: var(--maroon-deep);
-    padding: 100px 48px;
-    font-family: var(--font-body);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 60px;
-    gap: 40px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__label {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__title {
-    font-family: var(--font-heading);
-    font-size: 44px;
-    font-weight: 400;
-    line-height: 1.2;
-    color: #fff;
-    margin: 0;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__title em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__subtitle {
-    font-size: 15px;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.6);
-    max-width: 360px;
-    text-align: right;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 20px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card {
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
-    cursor: pointer;
-    min-height: 280px;
-    text-decoration: none;
-    display: block;
-    color: inherit;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card:first-child {
-    grid-row: 1 / 3;
-    min-height: 580px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    top: 0;
-    left: 0;
-    transition: transform 0.6s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card:hover img {
-    transform: scale(1.05);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card-placeholder {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: linear-gradient(135deg, var(--maroon) 0%, var(--gold) 100%);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.05) 100%);
-    z-index: 1;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card-content {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 28px;
-    z-index: 2;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card-origin {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 6px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card-name {
-    font-family: var(--font-heading);
-    font-size: 24px;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 6px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__card-price {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.7);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__cta-wrap {
-    text-align: center;
-    margin-top: 48px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 16px 40px;
-    background: var(--gold);
-    color: #fff;
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-    border-radius: 50px;
-    transition: background 0.3s ease, transform 0.3s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-collections__cta:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 768px) {
-    #shopify-section-{{ section.id }} .priyuja-collections {
-      padding: 60px 24px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-collections__header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-collections__subtitle {
-      text-align: left;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-collections__title {
-      font-size: 32px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-collections__grid {
-      grid-template-columns: 1fr;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-collections__card:first-child {
-      grid-row: auto;
-      min-height: 300px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-collections__card {
-      min-height: 250px;
-    }
+  #shopify-section-{{ section.id }} .pj-coll { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); gap: 24px; }
+  #shopify-section-{{ section.id }} .pj-coll__card { display: block; color: inherit; text-decoration: none; }
+  #shopify-section-{{ section.id }} .pj-coll__card img,
+  #shopify-section-{{ section.id }} .pj-coll__card svg.placeholder-svg { width: 100%; height: 280px; object-fit: cover; border-radius: 12px; background: var(--pj-raised); transition: opacity .16s var(--pj-ease); }
+  #shopify-section-{{ section.id }} .pj-coll__card:first-child { grid-row: span 2; }
+  #shopify-section-{{ section.id }} .pj-coll__card:first-child img,
+  #shopify-section-{{ section.id }} .pj-coll__card:first-child svg.placeholder-svg { height: 648px; }
+  #shopify-section-{{ section.id }} a.pj-coll__card:hover img { opacity: .92; }
+  #shopify-section-{{ section.id }} .pj-coll__cap { display: flex; align-items: center; gap: 12px; padding-top: 16px; }
+  #shopify-section-{{ section.id }} .pj-coll__cap .pj-d3 { font-size: 24px; transition: color .16s var(--pj-ease); }
+  #shopify-section-{{ section.id }} a.pj-coll__card:hover .pj-d3 { color: var(--pj-accent); }
+  #shopify-section-{{ section.id }} .pj-coll__cap .pj-meta { margin-left: auto; text-align: right; }
+  #shopify-section-{{ section.id }} .pj-coll__more { margin-top: 40px; }
+  @media (max-width: 900px) {
+    #shopify-section-{{ section.id }} .pj-coll { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+    #shopify-section-{{ section.id }} .pj-coll__card:first-child { grid-column: 1 / -1; grid-row: auto; }
+    #shopify-section-{{ section.id }} .pj-coll__card:first-child img,
+    #shopify-section-{{ section.id }} .pj-coll__card:first-child svg.placeholder-svg { height: 360px; }
+    #shopify-section-{{ section.id }} .pj-coll__card img,
+    #shopify-section-{{ section.id }} .pj-coll__card svg.placeholder-svg { height: 200px; }
+    #shopify-section-{{ section.id }} .pj-coll__cap { flex-wrap: wrap; gap: 8px; }
+    #shopify-section-{{ section.id }} .pj-coll__cap .pj-meta { width: 100%; margin-left: 0; text-align: left; }
   }
 </style>
 
-<div class="priyuja-collections" id="collections">
-  <div class="priyuja-collections__inner">
-    <div class="priyuja-collections__header reveal">
+<section class="pj pj-sec" id="collections">
+  <div class="pj-wrap">
+    <div class="pj-head">
       <div>
-        <div class="priyuja-collections__label">{{ section.settings.section_label }}</div>
-        <h2 class="priyuja-collections__title">
-          {{ section.settings.h2_line1 }}<br>
-          <em>{{ section.settings.h2_line2 }}</em>
-        </h2>
+        {%- if s.section_label != blank -%}<p class="pj-label">{{ s.section_label }}</p>{%- endif -%}
+        <h2 class="pj-d2">{{ title }}</h2>
       </div>
-      {%- if section.settings.subtitle != blank -%}
-        <p class="priyuja-collections__subtitle">{{ section.settings.subtitle }}</p>
-      {%- endif -%}
+      {%- if s.subtitle != blank -%}<p class="pj-body">{{ s.subtitle }}</p>{%- endif -%}
     </div>
 
-    <div class="priyuja-collections__grid">
+    <div class="pj-coll">
       {%- for block in section.blocks -%}
-        {%- if block.settings.url != blank -%}<a href="{{ block.settings.url }}" class="priyuja-collections__card reveal" {{ block.shopify_attributes }}>{%- else -%}<div class="priyuja-collections__card reveal" {{ block.shopify_attributes }}>{%- endif -%}
-          {%- if block.settings.image != blank -%}
-            <img src="{{ block.settings.image | image_url: width: 800 }}"
-                 alt="{{ block.settings.name }}"
-                 loading="lazy"
-                 width="800"
-                 height="600">
+        {%- liquid
+          assign b = block.settings
+          assign tag = 'div'
+          if b.url != blank
+            assign tag = 'a'
+          endif
+          if forloop.first
+            assign sizes = '(min-width: 900px) 50vw, 100vw'
+          else
+            assign sizes = '(min-width: 900px) 25vw, 50vw'
+          endif
+        -%}
+        <{{ tag }} class="pj-coll__card"{% if b.url != blank %} href="{{ b.url }}"{% endif %} {{ block.shopify_attributes }}>
+          {%- if b.image != blank -%}
+            {{ b.image | image_url: width: 1200 | image_tag: widths: '400, 600, 900, 1200', sizes: sizes, loading: 'lazy', alt: b.image.alt | default: b.name }}
           {%- else -%}
-            <div class="priyuja-collections__card-placeholder"></div>
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
           {%- endif -%}
-          <div class="priyuja-collections__card-overlay"></div>
-          <div class="priyuja-collections__card-content">
-            <div class="priyuja-collections__card-origin">{{ block.settings.origin }}</div>
-            <div class="priyuja-collections__card-name">{{ block.settings.name }}</div>
-            <div class="priyuja-collections__card-price">{{ block.settings.price }}</div>
+          <div class="pj-coll__cap">
+            {%- if b.tab != blank -%}<span class="pj-tab">{{ b.tab }}</span>{%- endif -%}
+            <h3 class="pj-d3">{{ b.name }}</h3>
+            {%- if b.price != blank -%}
+              <span class="pj-meta">{{ b.price }}</span>
+            {%- elsif forloop.first and b.origin != blank -%}
+              <span class="pj-meta">{{ b.origin }}</span>
+            {%- endif -%}
           </div>
-        {%- if block.settings.url != blank -%}</a>{%- else -%}</div>{%- endif -%}
+        </{{ tag }}>
       {%- endfor -%}
     </div>
 
-    {%- if section.settings.cta_text != blank -%}
-      <div class="priyuja-collections__cta-wrap">
-        <a href="{{ section.settings.cta_url }}" class="priyuja-collections__cta" target="_blank" rel="noopener">
-          {{ section.settings.cta_text }}
-        </a>
-      </div>
+    {%- if s.cta_text != blank -%}
+      <p class="pj-coll__more">
+        <a class="pj-lnk" href="{{ s.cta_url | default: '#' }}"{% if s.cta_url contains 'wa.me' %} target="_blank" rel="noopener"{% endif %}>{{ s.cta_text }}{% render 'priyuja-icon', name: 'arrow-right' %}</a>
+      </p>
     {%- endif -%}
   </div>
-</div>
-
-<script>
-  (function() {
-    var section = document.getElementById('shopify-section-{{ section.id }}');
-    if (!section) return;
-    var reveals = section.querySelectorAll('.reveal');
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(function(el, i) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-      el.style.transition = 'opacity 0.6s ease ' + (i * 0.1) + 's, transform 0.6s ease ' + (i * 0.1) + 's';
-      observer.observe(el);
-    });
-    var style = document.createElement('style');
-    style.textContent = '#shopify-section-{{ section.id }} .reveal.visible { opacity: 1 !important; transform: translateY(0) !important; }';
-    document.head.appendChild(style);
-  })();
-</script>
+</section>
 
 {% schema %}
 {
@@ -332,9 +134,16 @@
         },
         {
           "type": "text",
+          "id": "tab",
+          "label": "Tab label",
+          "info": "Weave number or short label, for example 01 or All weaves."
+        },
+        {
+          "type": "text",
           "id": "origin",
           "label": "Origin Label",
-          "default": "Varanasi, Uttar Pradesh"
+          "default": "Varanasi, Uttar Pradesh",
+          "info": "Shown on the first, large card only."
         },
         {
           "type": "text",

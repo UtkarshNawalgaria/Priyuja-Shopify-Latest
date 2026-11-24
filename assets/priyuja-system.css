@@ -1,0 +1,133 @@
+/* Priyuja design system, November 2026.
+   Cream ground, warm ink text, one sindoor accent from the logo,
+   maroon only for the closing band, zari gold only as a 1px rule.
+   Sections opt in by wrapping their markup in .pj */
+
+:root {
+  --pj-ground: #F6F1E7;
+  --pj-raised: #FBF8F2;
+  --pj-paper: #FFFFFF;
+  --pj-line: rgba(28, 18, 9, 0.10);
+  --pj-line-2: rgba(28, 18, 9, 0.18);
+  --pj-ink: #1C1209;
+  --pj-ink-2: #5C4535;
+  --pj-ink-3: #7A604E;
+  --pj-accent: #A91C0C;
+  --pj-accent-hover: #8E1709;
+  --pj-band: #4E1020;
+  --pj-on-band: #F6EEE2;
+  --pj-on-band-2: rgba(246, 238, 226, 0.74);
+  --pj-zari: #B8892E;
+  --pj-ease: cubic-bezier(0.2, 0, 0, 1);
+  --pj-serif: 'Cormorant Garamond', Georgia, serif;
+  --pj-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+.pj {
+  font-family: var(--pj-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: normal;
+  color: var(--pj-ink);
+  background: var(--pj-ground);
+  -webkit-font-smoothing: antialiased;
+}
+.pj *, .pj *::before, .pj *::after { box-sizing: border-box; }
+.pj h1, .pj h2, .pj h3, .pj h4, .pj p, .pj dl, .pj dt, .pj dd, .pj ul, .pj ol, .pj li,
+.pj figure, .pj blockquote, .pj address {
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.pj h1, .pj h2, .pj h3, .pj h4 { font-family: inherit; font-weight: 500; line-height: 1.25; color: var(--pj-ink); }
+.pj ul, .pj ol { list-style: none; }
+.pj img { display: block; max-width: 100%; height: auto; }
+.pj a { color: inherit; }
+
+.pj-wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.pj-sec { padding: 56px 0; }
+.pj-sec--band { padding: 112px 0; }
+
+/* Type */
+.pj .pj-d1 { font-family: var(--pj-serif); font-weight: 500; font-size: 68px; line-height: 1.02; letter-spacing: -0.01em; color: var(--pj-ink); }
+.pj .pj-d2 { font-family: var(--pj-serif); font-weight: 500; font-size: 48px; line-height: 1.08; letter-spacing: -0.005em; color: var(--pj-ink); }
+.pj .pj-d3 { font-family: var(--pj-serif); font-weight: 500; font-size: 28px; line-height: 1.15; color: var(--pj-ink); }
+.pj .pj-h4 { font-family: var(--pj-sans); font-size: 17px; font-weight: 500; line-height: 1.4; color: var(--pj-ink); }
+.pj .pj-lead { font-size: 18px; line-height: 1.6; color: var(--pj-ink-2); }
+.pj .pj-body { font-size: 16px; line-height: 1.65; color: var(--pj-ink-2); }
+.pj .pj-small { font-size: 15px; line-height: 1.6; color: var(--pj-ink-2); }
+.pj .pj-meta { font-size: 13px; line-height: 1.4; color: var(--pj-ink-3); font-variant-numeric: tabular-nums; }
+.pj .pj-label { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--pj-accent); }
+.pj .pj-num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Section heading row: title left, short intro right */
+.pj-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; margin-bottom: 56px; }
+.pj-head .pj-label { margin-bottom: 16px; }
+
+/* Buttons */
+.pj .pj-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 48px; padding: 0 20px;
+  border: 1px solid transparent; border-radius: 8px;
+  font: 500 15px/1 var(--pj-sans); letter-spacing: normal; text-transform: none; text-decoration: none;
+  cursor: pointer;
+  transition: background-color .16s var(--pj-ease), border-color .16s var(--pj-ease), color .16s var(--pj-ease), transform .12s var(--pj-ease);
+}
+.pj .pj-btn:active { transform: scale(0.98); }
+.pj .pj-btn svg { width: 18px; height: 18px; flex: none; }
+.pj .pj-btn--primary { background: var(--pj-accent); color: #fff; }
+.pj .pj-btn--primary:hover { background: var(--pj-accent-hover); color: #fff; }
+.pj .pj-btn--secondary { border-color: var(--pj-line-2); background: transparent; color: var(--pj-ink); }
+.pj .pj-btn--secondary:hover { background: rgba(28, 18, 9, 0.05); color: var(--pj-ink); }
+.pj .pj-btn--light { background: var(--pj-on-band); color: var(--pj-band); }
+.pj .pj-btn--light:hover { background: #fff; color: var(--pj-band); }
+.pj .pj-btn--ghost-light { border-color: rgba(246, 238, 226, 0.32); color: var(--pj-on-band); }
+.pj .pj-btn--ghost-light:hover { background: rgba(246, 238, 226, 0.08); color: var(--pj-on-band); }
+.pj .pj-btn--sm { height: 40px; padding: 0 16px; font-size: 14px; }
+.pj-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Underlined text link */
+.pj .pj-lnk {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 15px; font-weight: 500; color: var(--pj-ink); text-decoration: none;
+  border-bottom: 1px solid var(--pj-line-2); padding-bottom: 2px;
+  transition: border-color .16s var(--pj-ease);
+}
+.pj .pj-lnk:hover { border-color: var(--pj-ink); color: var(--pj-ink); }
+.pj .pj-lnk svg { width: 16px; height: 16px; }
+
+.pj a:focus-visible, .pj button:focus-visible { outline: 2px solid var(--pj-accent); outline-offset: 2px; }
+
+/* Shade tab: the signature, from the numbered tags on the silk shade card.
+   Use it for weave numbers, step numbers and colours only. */
+.pj .pj-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 24px; padding: 0 8px;
+  background: var(--pj-paper); border: 1px solid var(--pj-line-2); border-radius: 4px;
+  font: 500 12px/1 var(--pj-sans); font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+  color: var(--pj-ink-2); white-space: nowrap;
+}
+.pj .pj-tab::before { content: ''; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--pj-line-2); background: var(--pj-ground); }
+
+.pj .pj-ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Maroon closing band */
+.pj--band { background: var(--pj-band); color: var(--pj-on-band); }
+.pj--band .pj-d2 { color: var(--pj-on-band); }
+.pj-zari { height: 1px; background: var(--pj-zari); opacity: 0.7; }
+
+@media (max-width: 900px) {
+  .pj-wrap { padding: 0 20px; }
+  .pj-sec { padding: 36px 0; }
+  .pj-sec--band { padding: 72px 0; }
+  .pj .pj-d1 { font-size: 44px; }
+  .pj .pj-d2 { font-size: 34px; }
+  .pj .pj-d3 { font-size: 24px; }
+  .pj-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj *, .pj *::before, .pj *::after { transition: none !important; }
+}

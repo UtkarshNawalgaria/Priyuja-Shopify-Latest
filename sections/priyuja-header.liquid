@@ -1,450 +1,177 @@
-{%- assign width = section.settings.desktop_logo_width | times: 2 -%}
-{%- assign height = section.settings.desktop_logo_width | divided_by: section.settings.logo.aspect_ratio -%}
-
+{%- liquid
+  assign s = section.settings
+  assign menu_items = section.blocks | where: 'type', 'menu_item'
+  assign cta_url = s.nav_cta_url | default: '#'
+-%}
 <style>
-  #shopify-section-{{ section.id }} {
-    --cream: var(--priyuja-cream);
-    --maroon: var(--priyuja-maroon);
-    --maroon-light: var(--priyuja-maroon-light);
-    --maroon-deep: var(--priyuja-maroon-deep);
-    --gold: var(--priyuja-gold);
-    --gold-light: var(--priyuja-gold-light);
-    --gold-pale: var(--priyuja-gold-pale);
-    --dark: var(--priyuja-dark);
-    --text-mid: var(--priyuja-text-mid);
-    --text-light: var(--priyuja-text-light);
-    --font-heading: var(--priyuja-font-heading);
-    --font-body: var(--priyuja-font-body);
+  #shopify-section-{{ section.id }} { position: relative; z-index: 50; }
+  #shopify-section-{{ section.id }} .pjh { background: var(--pj-ground); border-bottom: 1px solid var(--pj-line); }
+  #shopify-section-{{ section.id }} .pjh__bar { height: 72px; display: flex; align-items: center; gap: 32px; }
+  #shopify-section-{{ section.id }} .pjh__logo { display: block; flex: none; }
+  #shopify-section-{{ section.id }} .pjh__logo img { width: {{ s.desktop_logo_width }}px; height: auto; }
+  #shopify-section-{{ section.id }} .pjh__logo-text { font-family: var(--pj-serif); font-size: 28px; font-weight: 600; color: var(--pj-accent); text-decoration: none; }
+  #shopify-section-{{ section.id }} .pjh__menu { display: flex; align-items: center; gap: 28px; margin-left: 24px; }
+  #shopify-section-{{ section.id }} .pjh__item { position: relative; }
+  #shopify-section-{{ section.id }} .pjh__link { display: inline-flex; align-items: center; gap: 4px; height: 72px; font-size: 15px; color: var(--pj-ink-2); text-decoration: none; transition: color .16s var(--pj-ease); }
+  #shopify-section-{{ section.id }} .pjh__link:hover,
+  #shopify-section-{{ section.id }} .pjh__item:focus-within .pjh__link { color: var(--pj-ink); }
+  #shopify-section-{{ section.id }} .pjh__link .pj-ic { width: 16px; height: 16px; color: var(--pj-ink-3); transition: transform .16s var(--pj-ease); }
+  #shopify-section-{{ section.id }} .pjh__item:hover .pjh__link .pj-ic,
+  #shopify-section-{{ section.id }} .pjh__item:focus-within .pjh__link .pj-ic { transform: rotate(180deg); }
+  #shopify-section-{{ section.id }} .pjh__mega {
+    position: absolute; top: calc(100% - 8px); left: -16px; min-width: 280px;
+    background: var(--pj-paper); border: 1px solid var(--pj-line); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(28, 18, 9, 0.08); padding: 8px;
+    opacity: 0; visibility: hidden; transform: translateY(4px);
+    transition: opacity .16s var(--pj-ease), transform .16s var(--pj-ease), visibility .16s;
   }
-
-  #shopify-section-{{ section.id }} .priyuja-header {
-    background: var(--cream);
-    font-family: var(--font-body);
+  #shopify-section-{{ section.id }} .pjh__item:hover .pjh__mega,
+  #shopify-section-{{ section.id }} .pjh__item:focus-within .pjh__mega { opacity: 1; visibility: visible; transform: translateY(0); }
+  #shopify-section-{{ section.id }} .pjh__mega-title { padding: 8px 12px 4px; }
+  #shopify-section-{{ section.id }} .pjh__mega a { display: block; padding: 10px 12px; border-radius: 8px; font-size: 15px; color: var(--pj-ink); text-decoration: none; transition: background-color .16s var(--pj-ease), color .16s var(--pj-ease); }
+  #shopify-section-{{ section.id }} .pjh__mega a:hover { background: var(--pj-ground); color: var(--pj-accent); }
+  #shopify-section-{{ section.id }} .pjh__end { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+  #shopify-section-{{ section.id }} .pjh__phone { font-size: 14px; color: var(--pj-ink-2); text-decoration: none; font-variant-numeric: tabular-nums; }
+  #shopify-section-{{ section.id }} .pjh__phone:hover { color: var(--pj-ink); }
+  #shopify-section-{{ section.id }} .pjh__burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; background: none; border: 1px solid var(--pj-line-2); border-radius: 8px; color: var(--pj-ink); cursor: pointer; }
+  #shopify-section-{{ section.id }} .pjh__overlay { position: fixed; inset: 0; background: rgba(28, 18, 9, 0.32); opacity: 0; visibility: hidden; transition: opacity .2s var(--pj-ease), visibility .2s; z-index: 998; }
+  #shopify-section-{{ section.id }} .pjh__drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 360px; max-width: 88vw;
+    background: var(--pj-ground); padding: 16px 20px 32px; overflow-y: auto; z-index: 999;
+    transform: translateX(100%); transition: transform .24s var(--pj-ease); visibility: hidden;
   }
-
-  /* ── Nav bar ── */
-  #shopify-section-{{ section.id }} .priyuja-header__nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 64px;
-    border-bottom: 1px solid rgba(28, 18, 9, 0.08);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__logo {
-    flex-shrink: 0;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__logo img {
-    display: block;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__menu {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__menu-item {
-    position: relative;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__menu-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--dark);
-    text-decoration: none;
-    padding: 8px 0;
-    transition: color 0.2s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__menu-link:hover {
-    color: var(--maroon);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__menu-chevron {
-    width: 14px;
-    height: 14px;
-    stroke: var(--text-light);
-    transition: transform 0.2s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__menu-item:hover .priyuja-header__menu-chevron {
-    transform: rotate(180deg);
-    stroke: var(--maroon);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__menu-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 22px;
-    background: var(--maroon);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    border-radius: 50px;
-    transition: background 0.3s ease, transform 0.3s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__menu-cta:hover {
-    background: var(--maroon-light);
-    transform: translateY(-2px);
-  }
-
-  /* ── Mega menu ── */
-  #shopify-section-{{ section.id }} .priyuja-header__mega {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    min-width: 240px;
-    background: #fff;
-    border: 1px solid rgba(28, 18, 9, 0.1);
-    border-radius: 12px;
-    box-shadow: 0 12px 40px rgba(28, 18, 9, 0.12);
-    padding: 14px 8px;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    transform: translateX(-50%) translateY(8px);
-    z-index: 100;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__menu-item:hover .priyuja-header__mega {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mega-title {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 14px;
-    padding: 0 14px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mega-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mega-link {
-    display: block;
-    padding: 10px 14px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--dark);
-    text-decoration: none;
-    border-radius: 8px;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mega-link:hover {
-    background: var(--cream);
-    color: var(--maroon);
-  }
-
-  /* ── Mobile hamburger ── */
-  #shopify-section-{{ section.id }} .priyuja-header__hamburger {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 6px;
-    color: var(--dark);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__hamburger svg {
-    width: 26px;
-    height: 26px;
-    stroke: currentColor;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
-    z-index: 998;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-drawer {
-    display: none;
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 320px;
-    max-width: 85vw;
-    background: #fff;
-    z-index: 999;
-    padding: 24px;
-    overflow-y: auto;
-    transform: translateX(100%);
-    transition: transform 0.3s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-drawer.open {
-    transform: translateX(0);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    background: none;
-    border: 1px solid rgba(28,18,9,0.1);
-    border-radius: 50%;
-    cursor: pointer;
-    margin-left: auto;
-    margin-bottom: 20px;
-    color: var(--dark);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-close svg {
-    width: 18px;
-    height: 18px;
-    stroke: currentColor;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-nav {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-nav-item {
-    border-bottom: 1px solid rgba(28,18,9,0.08);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-nav-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 0;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--dark);
-    text-decoration: none;
-    font-family: var(--font-body);
-    background: none;
-    border: none;
-    width: 100%;
-    cursor: pointer;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-sub {
-    display: none;
-    padding: 0 0 12px 12px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-sub.open {
-    display: block;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-sub a {
-    display: block;
-    padding: 8px 0;
-    font-size: 14px;
-    color: var(--text-mid);
-    text-decoration: none;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-header__mobile-sub a:hover {
-    color: var(--maroon);
-  }
-
-  /* ── Responsive ── */
+  #shopify-section-{{ section.id }} .pjh.is-open .pjh__overlay { opacity: 1; visibility: visible; }
+  #shopify-section-{{ section.id }} .pjh.is-open .pjh__drawer { transform: none; visibility: visible; }
+  #shopify-section-{{ section.id }} .pjh__drawer-top { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  #shopify-section-{{ section.id }} .pjh__m-item { border-top: 1px solid var(--pj-line); }
+  #shopify-section-{{ section.id }} .pjh__m-link { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 56px; background: none; border: 0; padding: 0; font: 500 16px/1.4 var(--pj-sans); color: var(--pj-ink); text-align: left; text-decoration: none; cursor: pointer; }
+  #shopify-section-{{ section.id }} .pjh__m-link[aria-expanded="true"] .pj-ic { transform: rotate(180deg); }
+  #shopify-section-{{ section.id }} .pjh__m-sub { padding: 0 0 16px; }
+  #shopify-section-{{ section.id }} .pjh__m-sub[hidden] { display: none; }
+  #shopify-section-{{ section.id }} .pjh__m-sub a { display: block; padding: 8px 0; font-size: 15px; color: var(--pj-ink-2); text-decoration: none; }
+  #shopify-section-{{ section.id }} .pjh__m-actions { display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--pj-line); }
+  #shopify-section-{{ section.id }} .pjh__m-actions .pj-btn { justify-content: center; }
   @media (max-width: 900px) {
-    #shopify-section-{{ section.id }} .priyuja-header__nav {
-      padding: 14px 24px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-header__menu,
-    #shopify-section-{{ section.id }} .priyuja-header__menu-cta-desktop {
-      display: none;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-header__hamburger {
-      display: block;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-header__mobile-overlay.open,
-    #shopify-section-{{ section.id }} .priyuja-header__mobile-drawer {
-      display: block;
-    }
+    #shopify-section-{{ section.id }} .pjh__bar { height: 64px; }
+    #shopify-section-{{ section.id }} .pjh__logo img { width: {{ s.mobile_logo_width }}px; }
+    #shopify-section-{{ section.id }} .pjh__menu,
+    #shopify-section-{{ section.id }} .pjh__phone,
+    #shopify-section-{{ section.id }} .pjh__end .pj-btn { display: none; }
+    #shopify-section-{{ section.id }} .pjh__burger { display: inline-flex; }
   }
 </style>
 
-<div class="priyuja-header">
-  <nav class="priyuja-header__nav" aria-label="Main navigation">
-    <div class="priyuja-header__logo">
-      <a href="{{ routes.root_url }}">
-        {%- if section.settings.logo != blank -%}
-          {{ section.settings.logo
-            | image_url: width: section.settings.desktop_logo_width
-            | image_tag: alt: section.settings.logo.alt | default: shop.name
-          }}
-        {%- else -%}
-          <span style="font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--maroon);">{{ shop.name }}</span>
-        {%- endif -%}
+<header class="pj pjh" data-pjh>
+  <div class="pj-wrap pjh__bar">
+    {%- if s.logo != blank -%}
+      <a class="pjh__logo" href="{{ routes.root_url }}">
+        {{ s.logo | image_url: width: 480 | image_tag: widths: '240, 360, 480', sizes: '160px', alt: shop.name, loading: 'eager' }}
       </a>
-    </div>
+    {%- else -%}
+      <a class="pjh__logo pjh__logo-text" href="{{ routes.root_url }}">{{ shop.name }}</a>
+    {%- endif -%}
 
-    {%- assign menu_items = section.blocks | where: 'type', 'menu_item' -%}
-
-    <!-- Desktop menu -->
-    <ul class="priyuja-header__menu" role="menubar">
-      {%- for block in menu_items -%}
-        {%- assign has_mega = false -%}
-        {%- if block.settings.mega_menu != blank -%}
-          {%- assign mega_links = linklists[block.settings.mega_menu].links -%}
-          {%- if mega_links.size > 0 -%}
-            {%- assign has_mega = true -%}
-          {%- endif -%}
-        {%- endif -%}
-
-        <li class="priyuja-header__menu-item" role="none" {{ block.shopify_attributes }}>
-          <a class="priyuja-header__menu-link"
-             href="{{ block.settings.url | default: '#' }}"
-             role="menuitem"
-             {%- if has_mega %} aria-haspopup="true" aria-expanded="false"{% endif -%}>
-            {{ block.settings.label }}
-            {%- if has_mega -%}
-              <svg class="priyuja-header__menu-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            {%- endif -%}
-          </a>
-
-          {%- if has_mega -%}
-            <div class="priyuja-header__mega" role="menu">
-              {%- if block.settings.mega_title != blank -%}
-                <div class="priyuja-header__mega-title">{{ block.settings.mega_title }}</div>
-              {%- endif -%}
-              <div class="priyuja-header__mega-grid">
+    <nav aria-label="Main">
+      <ul class="pjh__menu">
+        {%- for block in menu_items -%}
+          {%- liquid
+            assign mega_links = blank
+            if block.settings.mega_menu != blank
+              assign mega_links = linklists[block.settings.mega_menu].links
+            endif
+          -%}
+          <li class="pjh__item" {{ block.shopify_attributes }}>
+            <a class="pjh__link" href="{{ block.settings.url | default: '#' }}"{% if mega_links.size > 0 %} aria-haspopup="true"{% endif %}>
+              {{- block.settings.label -}}
+              {%- if mega_links.size > 0 %}{% render 'priyuja-icon', name: 'chevron-down' %}{% endif -%}
+            </a>
+            {%- if mega_links.size > 0 -%}
+              <div class="pjh__mega">
+                {%- if block.settings.mega_title != blank -%}<p class="pj-meta pjh__mega-title">{{ block.settings.mega_title }}</p>{%- endif -%}
                 {%- for link in mega_links -%}
-                  <a class="priyuja-header__mega-link" href="{{ link.url }}" role="menuitem">
-                    {{ link.title }}
-                  </a>
+                  <a href="{{ link.url }}">{{ link.title }}</a>
                 {%- endfor -%}
               </div>
-            </div>
-          {%- endif -%}
-        </li>
-      {%- endfor -%}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
 
-      {%- if section.settings.nav_cta_text != blank -%}
-        <li role="none" class="priyuja-header__menu-cta-desktop">
-          <a class="priyuja-header__menu-cta"
-             href="{{ section.settings.nav_cta_url | default: '#' }}"
-             target="_blank"
-             rel="noopener"
-             role="menuitem">
-            {{ section.settings.nav_cta_text }}
-          </a>
-        </li>
+    <div class="pjh__end">
+      {%- if s.nav_phone != blank -%}
+        <a class="pjh__phone" href="tel:{{ s.nav_phone | remove: ' ' }}">{{ s.nav_phone }}</a>
       {%- endif -%}
-    </ul>
+      {%- if s.nav_cta_text != blank -%}
+        <a class="pj-btn pj-btn--primary pj-btn--sm" href="{{ cta_url }}" target="_blank" rel="noopener">{% render 'priyuja-icon', name: 'message' %}{{ s.nav_cta_text }}</a>
+      {%- endif -%}
+      <button class="pjh__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pjh-drawer-{{ section.id }}" data-pjh-open>{% render 'priyuja-icon', name: 'menu' %}</button>
+    </div>
+  </div>
 
-    <!-- Mobile hamburger -->
-    <button class="priyuja-header__hamburger" aria-label="Open menu" data-priyuja-menu-open>
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-  </nav>
-
-  <!-- Mobile drawer -->
-  <div class="priyuja-header__mobile-overlay" data-priyuja-overlay></div>
-  <div class="priyuja-header__mobile-drawer" data-priyuja-drawer>
-    <button class="priyuja-header__mobile-close" aria-label="Close menu" data-priyuja-menu-close>
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <ul class="priyuja-header__mobile-nav">
+  <div class="pjh__overlay" data-pjh-close></div>
+  <div class="pjh__drawer" id="pjh-drawer-{{ section.id }}" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="pjh__drawer-top">
+      <button class="pjh__burger" style="display:inline-flex" type="button" aria-label="Close menu" data-pjh-close>{% render 'priyuja-icon', name: 'close' %}</button>
+    </div>
+    <ul>
       {%- for block in menu_items -%}
-        {%- assign has_mega = false -%}
-        {%- if block.settings.mega_menu != blank -%}
-          {%- assign mega_links = linklists[block.settings.mega_menu].links -%}
+        {%- liquid
+          assign mega_links = blank
+          if block.settings.mega_menu != blank
+            assign mega_links = linklists[block.settings.mega_menu].links
+          endif
+        -%}
+        <li class="pjh__m-item">
           {%- if mega_links.size > 0 -%}
-            {%- assign has_mega = true -%}
-          {%- endif -%}
-        {%- endif -%}
-
-        <li class="priyuja-header__mobile-nav-item">
-          {%- if has_mega -%}
-            <button class="priyuja-header__mobile-nav-link" data-priyuja-toggle>
-              {{ block.settings.label }}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <button class="pjh__m-link" type="button" aria-expanded="false" aria-controls="pjh-sub-{{ block.id }}" data-pjh-toggle>
+              {{- block.settings.label -}}
+              {% render 'priyuja-icon', name: 'chevron-down' %}
             </button>
-            <div class="priyuja-header__mobile-sub">
-              {%- for link in mega_links -%}
-                <a href="{{ link.url }}">{{ link.title }}</a>
-              {%- endfor -%}
+            <div class="pjh__m-sub" id="pjh-sub-{{ block.id }}" hidden>
+              {%- for link in mega_links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
             </div>
           {%- else -%}
-            <a class="priyuja-header__mobile-nav-link" href="{{ block.settings.url | default: '#' }}">
-              {{ block.settings.label }}
-            </a>
+            <a class="pjh__m-link" href="{{ block.settings.url | default: '#' }}">{{ block.settings.label }}</a>
           {%- endif -%}
         </li>
       {%- endfor -%}
-
-      {%- if section.settings.nav_cta_text != blank -%}
-        <li style="padding-top: 16px;">
-          <a class="priyuja-header__menu-cta" href="{{ section.settings.nav_cta_url | default: '#' }}" target="_blank" rel="noopener" style="display: flex; justify-content: center;">
-            {{ section.settings.nav_cta_text }}
-          </a>
-        </li>
-      {%- endif -%}
     </ul>
+    <div class="pjh__m-actions">
+      {%- if s.nav_cta_text != blank -%}
+        <a class="pj-btn pj-btn--primary" href="{{ cta_url }}" target="_blank" rel="noopener">{% render 'priyuja-icon', name: 'message' %}{{ s.nav_cta_text }}</a>
+      {%- endif -%}
+      {%- if s.nav_phone != blank -%}
+        <a class="pj-btn pj-btn--secondary" href="tel:{{ s.nav_phone | remove: ' ' }}">{% render 'priyuja-icon', name: 'phone' %}{{ s.nav_phone }}</a>
+      {%- endif -%}
+    </div>
   </div>
-</div>
+</header>
 
 <script>
-  (function() {
-    var section = document.getElementById('shopify-section-{{ section.id }}');
-    if (!section) return;
-
-    var openBtn = section.querySelector('[data-priyuja-menu-open]');
-    var closeBtn = section.querySelector('[data-priyuja-menu-close]');
-    var overlay = section.querySelector('[data-priyuja-overlay]');
-    var drawer = section.querySelector('[data-priyuja-drawer]');
-
-    function openMenu() {
-      overlay.classList.add('open');
-      drawer.classList.add('open');
-      document.body.style.overflow = 'hidden';
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ section.id }} [data-pjh]');
+    if (!root) return;
+    var openBtn = root.querySelector('[data-pjh-open]');
+    function setOpen(open) {
+      root.classList.toggle('is-open', open);
+      if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (!open && openBtn) openBtn.focus();
     }
-    function closeMenu() {
-      overlay.classList.remove('open');
-      drawer.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    if (openBtn) openBtn.addEventListener('click', openMenu);
-    if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-    if (overlay) overlay.addEventListener('click', closeMenu);
-
-    var toggles = section.querySelectorAll('[data-priyuja-toggle]');
-    toggles.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var sub = btn.nextElementSibling;
-        if (sub) sub.classList.toggle('open');
-        var svg = btn.querySelector('svg');
-        if (svg) svg.style.transform = sub && sub.classList.contains('open') ? 'rotate(180deg)' : '';
+    if (openBtn) openBtn.addEventListener('click', function () { setOpen(true); });
+    root.querySelectorAll('[data-pjh-close]').forEach(function (el) {
+      el.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && root.classList.contains('is-open')) setOpen(false);
+    });
+    root.querySelectorAll('[data-pjh-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sub = document.getElementById(btn.getAttribute('aria-controls'));
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (sub) sub.hidden = !open;
       });
     });
   })();
@@ -499,6 +226,12 @@
       "type": "url",
       "id": "nav_cta_url",
       "label": "CTA Button URL"
+    },
+    {
+      "type": "text",
+      "id": "nav_phone",
+      "label": "Phone shown in header",
+      "info": "For example +91 91120 44277. Leave empty to hide."
     }
   ],
   "blocks": [

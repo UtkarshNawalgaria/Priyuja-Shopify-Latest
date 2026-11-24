@@ -26,7 +26,7 @@
         "menu_item_stores": {
           "type": "menu_item",
           "settings": {
-            "label": "Our Stores",
+            "label": "Our stores",
             "url": "",
             "mega_menu": "stores",
             "mega_title": ""
@@ -39,10 +39,11 @@
       ],
       "settings": {
         "logo": "shopify://shop_images/priyuja-logo.png",
-        "desktop_logo_width": 200,
-        "mobile_logo_width": 140,
+        "desktop_logo_width": 120,
+        "mobile_logo_width": 100,
         "nav_cta_text": "WhatsApp",
-        "nav_cta_url": ""
+        "nav_cta_url": "https://wa.me/919112044277?text=Hi%20Priyuja%2C%20I%27m%20a%20boutique%20owner%20and%20I%27d%20like%20to%20explore%20your%20wholesale%20collection.",
+        "nav_phone": "+91 91120 44277"
       }
     }
   },

@@ -1,327 +1,63 @@
+{%- liquid
+  assign s = section.settings
+  assign title = s.h1_line1 | append: ' ' | append: s.h1_line2 | append: ' ' | append: s.h1_line3 | strip
+-%}
 <style>
-  #shopify-section-{{ section.id }} {
-    --cream: var(--priyuja-cream);
-    --maroon: var(--priyuja-maroon);
-    --maroon-light: var(--priyuja-maroon-light);
-    --maroon-deep: var(--priyuja-maroon-deep);
-    --gold: var(--priyuja-gold);
-    --gold-light: var(--priyuja-gold-light);
-    --gold-pale: var(--priyuja-gold-pale);
-    --dark: var(--priyuja-dark);
-    --text-mid: var(--priyuja-text-mid);
-    --text-light: var(--priyuja-text-light);
-    --font-heading: var(--priyuja-font-heading);
-    --font-body: var(--priyuja-font-body);
+  #shopify-section-{{ section.id }} .pj-hero { padding: 56px 0 88px; }
+  #shopify-section-{{ section.id }} .pj-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; }
+  #shopify-section-{{ section.id }} .pj-hero__eyebrow { margin-bottom: 24px; color: var(--pj-ink-3); }
+  #shopify-section-{{ section.id }} .pj-hero .pj-d1 { margin-bottom: 24px; }
+  #shopify-section-{{ section.id }} .pj-hero .pj-lead { max-width: 460px; margin-bottom: 40px; }
+  #shopify-section-{{ section.id }} .pj-hero__fig img,
+  #shopify-section-{{ section.id }} .pj-hero__fig svg { width: 100%; height: 760px; object-fit: cover; object-position: 50% 30%; border-radius: 12px; background: var(--pj-raised); }
+  #shopify-section-{{ section.id }} .pj-hero__fig figcaption { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+  @media (max-width: 1100px) {
+    #shopify-section-{{ section.id }} .pj-hero__grid { gap: 48px; }
+    #shopify-section-{{ section.id }} .pj-hero__fig img,
+    #shopify-section-{{ section.id }} .pj-hero__fig svg { height: 600px; }
   }
-
-  #shopify-section-{{ section.id }} .priyuja-hero {
-    background: var(--cream);
-    font-family: var(--font-body);
-  }
-
-  /* ── Hero grid ── */
-  #shopify-section-{{ section.id }} .priyuja-hero__grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    padding: 0 64px;
-    min-height: calc(100vh - 70px);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__content {
-    padding: 60px 0;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__eyebrow {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 24px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__title {
-    font-family: var(--font-heading);
-    font-size: 56px;
-    font-weight: 400;
-    line-height: 1.15;
-    color: var(--dark);
-    margin: 0 0 24px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__title em {
-    font-style: italic;
-    color: var(--maroon);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__desc {
-    font-size: 16px;
-    line-height: 1.7;
-    color: var(--text-mid);
-    max-width: 480px;
-    margin-bottom: 40px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__actions {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    margin-bottom: 60px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 16px 32px;
-    background: var(--maroon);
-    color: #fff;
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-    border-radius: 50px;
-    transition: background 0.3s ease, transform 0.3s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__btn-primary:hover {
-    background: var(--maroon-light);
-    transform: translateY(-2px);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 16px 32px;
-    background: transparent;
-    color: var(--dark);
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-    border: 1.5px solid var(--dark);
-    border-radius: 50px;
-    transition: background 0.3s ease, color 0.3s ease;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__btn-secondary:hover {
-    background: var(--dark);
-    color: #fff;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__stats {
-    display: flex;
-    gap: 40px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__stat {
-    text-align: center;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__stat-number {
-    font-family: var(--font-heading);
-    font-size: 36px;
-    font-weight: 600;
-    color: var(--maroon);
-    line-height: 1;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__stat-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-light);
-    letter-spacing: 0.5px;
-    margin-top: 4px;
-  }
-
-  /* ── Hero image (square) ── */
-  #shopify-section-{{ section.id }} .priyuja-hero__image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 0 40px 20px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__image-wrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__image-placeholder {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 50%, var(--gold) 100%);
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__image-tag {
-    position: absolute;
-    bottom: 18px;
-    left: 18px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    padding: 12px 20px;
-    border-radius: 8px;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__image-tag-origin {
-    font-size: 11px;
-    color: var(--text-light);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  #shopify-section-{{ section.id }} .priyuja-hero__image-tag-name {
-    font-family: var(--font-heading);
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--dark);
-  }
-
-  /* ── Responsive ── */
   @media (max-width: 900px) {
-    #shopify-section-{{ section.id }} .priyuja-hero__grid {
-      grid-template-columns: 1fr;
-      padding: 0 24px;
-      min-height: auto;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hero__content {
-      padding: 30px 0;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hero__title {
-      font-size: 36px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hero__image {
-      padding: 0 0 30px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hero__image-wrap {
-      aspect-ratio: 4 / 3;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hero__actions {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hero__btn-primary,
-    #shopify-section-{{ section.id }} .priyuja-hero__btn-secondary {
-      justify-content: center;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hero__stats {
-      gap: 24px;
-    }
-
-    #shopify-section-{{ section.id }} .priyuja-hero__stat-number {
-      font-size: 28px;
-    }
+    #shopify-section-{{ section.id }} .pj-hero { padding: 32px 0 48px; }
+    #shopify-section-{{ section.id }} .pj-hero__grid { grid-template-columns: 1fr; gap: 32px; }
+    #shopify-section-{{ section.id }} .pj-hero__fig img,
+    #shopify-section-{{ section.id }} .pj-hero__fig svg { height: 440px; }
   }
 </style>
 
-<div class="priyuja-hero">
-  <!-- ── Hero grid ── -->
-  <div class="priyuja-hero__grid">
-    <div class="priyuja-hero__content">
-      <div class="priyuja-hero__eyebrow reveal">{{ section.settings.eyebrow }}</div>
-
-      <h1 class="priyuja-hero__title reveal">
-        {{ section.settings.h1_line1 }}<br>
-        <em>{{ section.settings.h1_line2 }}</em><br>
-        {{ section.settings.h1_line3 }}
-      </h1>
-
-      <p class="priyuja-hero__desc reveal">{{ section.settings.description }}</p>
-
-      <div class="priyuja-hero__actions reveal">
-        <a href="{{ section.settings.primary_cta_url }}" class="priyuja-hero__btn-primary" target="_blank" rel="noopener">
-          {{ section.settings.primary_cta_text }}
-        </a>
-        <a href="{{ section.settings.secondary_cta_url }}" class="priyuja-hero__btn-secondary">
-          {{ section.settings.secondary_cta_text }}
-        </a>
-      </div>
-
-      <div class="priyuja-hero__stats reveal">
-        <div class="priyuja-hero__stat">
-          <div class="priyuja-hero__stat-number">{{ section.settings.stat_1_number }}</div>
-          <div class="priyuja-hero__stat-label">{{ section.settings.stat_1_label }}</div>
-        </div>
-        <div class="priyuja-hero__stat">
-          <div class="priyuja-hero__stat-number">{{ section.settings.stat_2_number }}</div>
-          <div class="priyuja-hero__stat-label">{{ section.settings.stat_2_label }}</div>
-        </div>
-        <div class="priyuja-hero__stat">
-          <div class="priyuja-hero__stat-number">{{ section.settings.stat_3_number }}</div>
-          <div class="priyuja-hero__stat-label">{{ section.settings.stat_3_label }}</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="priyuja-hero__image">
-      <div class="priyuja-hero__image-wrap">
-        {%- if section.settings.hero_image != blank -%}
-          <img src="{{ section.settings.hero_image | image_url: width: 1200 }}"
-               alt="{{ section.settings.h1_line2 }}"
-               loading="eager"
-               width="1200"
-               height="1200">
-        {%- else -%}
-          <div class="priyuja-hero__image-placeholder"></div>
+<section class="pj pj-hero">
+  <div class="pj-wrap pj-hero__grid">
+    <div>
+      {%- if s.eyebrow != blank -%}<p class="pj-label pj-hero__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h1 class="pj-d1">{{ title }}</h1>
+      {%- if s.description != blank -%}<p class="pj-lead">{{ s.description }}</p>{%- endif -%}
+      <div class="pj-actions">
+        {%- if s.primary_cta_text != blank -%}
+          <a class="pj-btn pj-btn--primary" href="{{ s.primary_cta_url | default: '#' }}"{% if s.primary_cta_url contains 'wa.me' %} target="_blank" rel="noopener"{% endif %}>
+            {%- if s.primary_cta_url contains 'wa.me' %}{% render 'priyuja-icon', name: 'message' %}{% endif -%}
+            {{ s.primary_cta_text }}
+          </a>
         {%- endif -%}
-
-        {%- if section.settings.image_tag_name != blank -%}
-          <div class="priyuja-hero__image-tag">
-            <div class="priyuja-hero__image-tag-origin">{{ section.settings.image_tag_origin }}</div>
-            <div class="priyuja-hero__image-tag-name">{{ section.settings.image_tag_name }}</div>
-          </div>
+        {%- if s.secondary_cta_text != blank -%}
+          <a class="pj-btn pj-btn--secondary" href="{{ s.secondary_cta_url | default: '#' }}">{{ s.secondary_cta_text }}</a>
         {%- endif -%}
       </div>
     </div>
+
+    <figure class="pj-hero__fig">
+      {%- if s.hero_image != blank -%}
+        {{ s.hero_image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: s.hero_image.alt | default: title }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag }}
+      {%- endif -%}
+      {%- if s.image_tag_origin != blank or s.image_tag_name != blank -%}
+        <figcaption>
+          {%- if s.image_tag_origin != blank %}<span class="pj-tab">{{ s.image_tag_origin }}</span>{% endif -%}
+          {%- if s.image_tag_name != blank %}<span class="pj-meta">{{ s.image_tag_name }}</span>{% endif -%}
+        </figcaption>
+      {%- endif -%}
+    </figure>
   </div>
-</div>
-
-<script>
-  (function() {
-    var section = document.getElementById('shopify-section-{{ section.id }}');
-    if (!section) return;
-
-    // Reveal animations
-    var reveals = section.querySelectorAll('.reveal');
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(function(el, i) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-      el.style.transition = 'opacity 0.6s ease ' + (i * 0.1) + 's, transform 0.6s ease ' + (i * 0.1) + 's';
-      observer.observe(el);
-    });
-    var style = document.createElement('style');
-    style.textContent = '#shopify-section-{{ section.id }} .reveal.visible { opacity: 1 !important; transform: translateY(0) !important; }';
-    document.head.appendChild(style);
-
-  })();
-</script>
+</section>
 
 {% schema %}
 {
@@ -343,7 +79,8 @@
       "type": "text",
       "id": "h1_line1",
       "label": "Heading Line 1",
-      "default": "Curated Sarees for"
+      "default": "Curated Sarees for",
+      "info": "The three lines join into one heading."
     },
     {
       "type": "text",
@@ -397,13 +134,13 @@
     {
       "type": "text",
       "id": "image_tag_origin",
-      "label": "Image Tag Origin",
+      "label": "Image caption tab",
       "default": "Handpicked from"
     },
     {
       "type": "text",
       "id": "image_tag_name",
-      "label": "Image Tag Name",
+      "label": "Image caption",
       "default": "Varanasi & Mumbai"
     },
     {
@@ -414,37 +151,43 @@
       "type": "text",
       "id": "stat_1_number",
       "label": "Stat 1 Number",
-      "default": "20+"
+      "default": "20+",
+      "info": "Not shown in the current design. The figures now live in the Trust Bar section."
     },
     {
       "type": "text",
       "id": "stat_1_label",
       "label": "Stat 1 Label",
-      "default": "Years of Legacy"
+      "default": "Years of Legacy",
+      "info": "Not shown in the current design."
     },
     {
       "type": "text",
       "id": "stat_2_number",
       "label": "Stat 2 Number",
-      "default": "500+"
+      "default": "500+",
+      "info": "Not shown in the current design. The figures now live in the Trust Bar section."
     },
     {
       "type": "text",
       "id": "stat_2_label",
       "label": "Stat 2 Label",
-      "default": "Boutiques Served"
+      "default": "Boutiques Served",
+      "info": "Not shown in the current design."
     },
     {
       "type": "text",
       "id": "stat_3_number",
       "label": "Stat 3 Number",
-      "default": "24hr"
+      "default": "24hr",
+      "info": "Not shown in the current design. The figures now live in the Trust Bar section."
     },
     {
       "type": "text",
       "id": "stat_3_label",
       "label": "Stat 3 Label",
-      "default": "Dispatch Promise"
+      "default": "Dispatch Promise",
+      "info": "Not shown in the current design."
     }
   ],
   "blocks": [],
