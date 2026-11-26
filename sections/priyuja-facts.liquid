@@ -1,0 +1,204 @@
+{%- liquid
+  assign s = section.settings
+  assign fabric = page.metafields.custom.fabric.value
+  if s.source == 'fabric' and fabric != blank
+    assign facts = fabric.quick_facts.value
+    assign count = facts.size
+  else
+    assign count = section.blocks.size
+  endif
+-%}
+{%- if count > 0 -%}
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} aria-label="{{ s.heading | default: 'At a glance' | escape }}">
+  <div class="pj-wrap">
+    {%- render 'priyuja-section-head', label: s.label, heading: s.heading, intro: s.intro -%}
+    <div{% if s.style == 'panel' %} class="pj-panel-table"{% endif %}>
+      <ul class="pj-facts{% if s.label_position == 'top' %} pj-facts--label-top{% endif %}" style="--pj-cols: {{ count | at_most: 5 }};">
+        {%- if s.source == 'fabric' and fabric != blank -%}
+          {%- for fact in facts -%}
+            <li><p class="pj-facts__value">{{ fact.value }}</p><p class="pj-meta">{{ fact.label }}</p></li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            {%- assign len = block.settings.value | size -%}
+            <li {{ block.shopify_attributes }}>
+              <p class="pj-facts__value{% if len > 7 and s.label_position != 'top' %} pj-facts__value--text{% endif %}">{{ block.settings.value }}</p>
+              <p class="pj-meta">{{ block.settings.label }}</p>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Priyuja - Facts",
+  "tag": "div",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Content",
+      "options": [
+        {
+          "value": "blocks",
+          "label": "From blocks"
+        },
+        {
+          "value": "fabric",
+          "label": "From the page's fabric (quick facts)"
+        }
+      ],
+      "default": "blocks"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "strip",
+          "label": "Strip"
+        },
+        {
+          "value": "panel",
+          "label": "White panel"
+        }
+      ],
+      "default": "strip"
+    },
+    {
+      "type": "select",
+      "id": "label_position",
+      "label": "Label position",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Below the value"
+        },
+        {
+          "value": "top",
+          "label": "Above the value"
+        }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "raised"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "24 hr"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Dispatch after payment"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Priyuja - Facts",
+      "blocks": [
+        {
+          "type": "fact"
+        },
+        {
+          "type": "fact"
+        },
+        {
+          "type": "fact"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

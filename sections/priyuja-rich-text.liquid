@@ -1,0 +1,231 @@
+{%- liquid
+  assign s = section.settings
+  assign fabric = page.metafields.custom.fabric.value
+  assign fabric_name = fabric.name | default: page.title
+  assign heading = s.heading | replace: '[fabric]', fabric_name
+  assign body = s.body
+  assign columns = section.blocks.size
+  if s.source != 'section'
+    assign columns = 0
+    assign body = blank
+    if fabric != blank and s.source == 'fabric_how_its_made'
+      assign body = fabric.how_its_made | metafield_tag
+    endif
+    if fabric != blank and s.source == 'fabric_care'
+      assign columns = 2
+    endif
+  endif
+-%}
+{%- if body != blank or columns > 0 -%}
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }} pj-rt"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="pj-wrap">
+    {%- if s.layout == 'aside' -%}
+      <div class="pj-split pj-split--4-8">
+        <div>
+          {%- if s.label != blank -%}<p class="pj-label">{{ s.label }}</p>{%- endif -%}
+          <h2 class="pj-d2">{{ heading }}</h2>
+        </div>
+        <div class="pj-rte pj-rte--lead">{{ body }}</div>
+      </div>
+    {%- else -%}
+      {%- liquid
+        if s.heading_tag == 'h1'
+          assign head_size = 'd1'
+        else
+          assign head_size = 'd2'
+        endif
+      -%}
+      {%- render 'priyuja-section-head', label: s.label, heading: heading, intro: s.intro, tag: s.heading_tag, size: head_size -%}
+      {%- if body != blank -%}<div class="pj-rte pj-rte--narrow">{{ body }}</div>{%- endif -%}
+    {%- endif -%}
+
+    {%- if columns > 0 -%}
+      <div class="pj-cols{% if body != blank %} pj-cols--spaced{% endif %}" style="--pj-cols: {{ columns | at_most: 3 }};">
+        {%- if s.source == 'fabric_care' -%}
+          {%- if fabric.styling_tips != blank -%}
+            <div><h3 class="pj-d3 pj-col-title">How to style {{ fabric_name }}</h3><div class="pj-rte">{{ fabric.styling_tips | metafield_tag }}</div></div>
+          {%- endif -%}
+          {%- if fabric.care_tips != blank -%}
+            <div><h3 class="pj-d3 pj-col-title">Storing, handling and care</h3><div class="pj-rte">{{ fabric.care_tips | metafield_tag }}</div></div>
+          {%- endif -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            <div {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}<h3 class="pj-d3 pj-col-title">{{ block.settings.title | replace: '[fabric]', fabric_name }}</h3>{%- endif -%}
+              <div class="pj-rte">{{ block.settings.body }}</div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Priyuja - Rich text",
+  "tag": "div",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Content",
+      "options": [
+        {
+          "value": "section",
+          "label": "From this section"
+        },
+        {
+          "value": "fabric_how_its_made",
+          "label": "Fabric: how it is made"
+        },
+        {
+          "value": "fabric_care",
+          "label": "Fabric: styling and care"
+        }
+      ],
+      "default": "section"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "Heading above text"
+        },
+        {
+          "value": "aside",
+          "label": "Heading beside text"
+        }
+      ],
+      "default": "stacked"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Section heading (H2)"
+        },
+        {
+          "value": "h1",
+          "label": "Page title (H1)"
+        }
+      ],
+      "default": "h2",
+      "info": "Use H1 only when this is the first section on the page."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "",
+      "info": "Use [fabric] to insert the fabric name on fabric pages."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": ""
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "ground"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Priyuja - Rich text"
+    }
+  ]
+}
+{% endschema %}

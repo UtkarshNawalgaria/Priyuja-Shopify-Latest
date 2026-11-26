@@ -1,0 +1,360 @@
+{%- comment -%}
+  Cards or a link index. Content comes from blocks, the page's fabric gallery,
+  or every fabric metaobject (for related weaves and the saree types hub).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign fabric = page.metafields.custom.fabric.value
+  assign fabric_name = fabric.name | default: page.title
+  assign heading = s.heading | replace: '[fabric]', fabric_name
+  case s.source
+    when 'fabric_gallery'
+      assign items = fabric.gallery.value
+    when 'all_fabrics'
+      assign items = shop.metaobjects.fabric.values
+    else
+      assign items = section.blocks
+  endcase
+  assign cols = s.columns | plus: 0
+  if s.layout == 'feature'
+    assign card_sizes = '(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw'
+  else
+    assign card_sizes = '(min-width: 1100px) 33vw, (min-width: 600px) 50vw, 100vw'
+  endif
+-%}
+{%- if items.size > 0 -%}
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="pj-wrap">
+    {%- render 'priyuja-section-head', label: s.label, heading: heading, intro: s.intro -%}
+
+    {%- if s.layout == 'list' -%}<nav class="pj-links" style="--pj-cols: {{ cols }};" aria-label="{{ heading | escape }}">{%- else -%}<div class="pj-cards{% if s.layout == 'feature' %} pj-cards--feature{% endif %}" style="--pj-cols: {{ cols }};">{%- endif -%}
+
+    {%- assign n = 0 -%}
+    {%- for item in items -%}
+      {%- liquid
+        assign attrs = ''
+        case s.source
+          when 'fabric_gallery'
+            assign title = ''
+            assign text = ''
+            assign img = item
+            assign url = ''
+            assign tab = ''
+          when 'all_fabrics'
+            if s.exclude_current and fabric != blank and item.name == fabric.name
+              continue
+            endif
+            assign title = item.name
+            assign text = item.hero_tagline
+            assign img = item.hero_image | default: item.about_image
+            assign url = item.page_url
+            if url == blank
+              continue
+            endif
+            assign tab = ''
+          else
+            assign title = item.settings.title
+            assign text = item.settings.text
+            assign img = item.settings.image
+            assign url = item.settings.url
+            assign tab = item.settings.tab
+            assign attrs = item.shopify_attributes
+        endcase
+        assign n = n | plus: 1
+        if s.numbered and tab == blank
+          if n < 10
+            assign tab = '0' | append: n
+          else
+            assign tab = n | append: ''
+          endif
+        endif
+      -%}
+      {%- if s.layout == 'list' -%}
+        <a href="{{ url | default: '#' }}" {{ attrs }}>
+          {%- if tab != blank %}<span class="pj-tab">{{ tab }}</span>{% endif -%}
+          <span class="pj-links__name">{{ title }}</span>
+          {%- render 'priyuja-icon', name: 'arrow-right' -%}
+        </a>
+      {%- else -%}
+        {%- if url != blank -%}<a class="pj-card" href="{{ url }}" {{ attrs }}>{%- else -%}<div class="pj-card" {{ attrs }}>{%- endif -%}
+          {%- render 'priyuja-media', image: img, ratio: s.image_ratio, alt: title, sizes: card_sizes -%}
+          {%- if title != blank or tab != blank -%}
+            <div class="pj-card__cap">
+              {%- if tab != blank -%}<span class="pj-tab">{{ tab }}</span>{%- endif -%}
+              <h3 class="pj-d3">{{ title }}</h3>
+              {%- if item.settings.meta != blank and s.source == 'blocks' -%}<span class="pj-meta">{{ item.settings.meta }}</span>{%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if s.show_text and text != blank -%}<p class="pj-small pj-card__text">{{ text }}</p>{%- endif -%}
+        {%- if url != blank -%}</a>{%- else -%}</div>{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if s.layout == 'list' -%}</nav>{%- else -%}</div>{%- endif -%}
+
+    {%- if s.link_text != blank -%}
+      <p class="pj-more"><a class="pj-lnk" href="{{ s.link_url | default: '#' }}"{% if s.link_url contains 'wa.me' %} target="_blank" rel="noopener"{% endif %}>{{ s.link_text }}{% render 'priyuja-icon', name: 'arrow-right' %}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Priyuja - Cards",
+  "tag": "div",
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Content",
+      "options": [
+        {
+          "value": "blocks",
+          "label": "From blocks"
+        },
+        {
+          "value": "fabric_gallery",
+          "label": "From the page's fabric (gallery)"
+        },
+        {
+          "value": "all_fabrics",
+          "label": "Every fabric page"
+        }
+      ],
+      "default": "blocks"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Even grid"
+        },
+        {
+          "value": "feature",
+          "label": "First card large"
+        },
+        {
+          "value": "list",
+          "label": "Link list"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait 4:5"
+        },
+        {
+          "value": "tall",
+          "label": "Tall 5:6"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape 3:2"
+        },
+        {
+          "value": "wide",
+          "label": "Wide 16:9"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "checkbox",
+      "id": "numbered",
+      "label": "Number the cards with shade tabs",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_text",
+      "label": "Show card text",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "exclude_current",
+      "label": "Hide the current fabric",
+      "default": true,
+      "info": "For 'Every fabric page' on fabric pages."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "",
+      "info": "Use [fabric] to insert the fabric name on fabric pages."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link below the cards"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "ground"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "tab",
+          "label": "Tab",
+          "info": "Weave number, for example 01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Katan silk"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Small note"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Priyuja - Cards",
+      "blocks": [
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

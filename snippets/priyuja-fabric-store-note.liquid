@@ -1,0 +1,35 @@
+{%- comment -%}
+  Per-fabric note linking to the Varanasi store, with varied anchor text per page.
+  Used by the Media and text section when its body source is "Fabric store note".
+  Prints nothing on pages that are not listed here.
+  Later this text could move into a field on the fabric metaobject.
+{%- endcomment -%}
+{%- assign store_url = routes.root_url | append: 'pages/best-wholesale-saree-store-in-varanasi' -%}
+{%- case page.handle -%}
+  {%- when 'katan-banarasi-silk-saree-wholesaler' -%}
+    <p>Katan is the backbone of the true Banarasi weave, and there's no better place to buy it than at the source. Visit our <a href="{{ store_url }}">wholesale Banarasi saree store in Varanasi</a> on Luxa Road to see fresh katan silk stock straight from the looms, or order over a video call.</p>
+  {%- when 'banarasi-organza-saree-wholesaler' -%}
+    <p>Our organza Banarasis are woven and quality-checked in Varanasi before dispatch. Boutique buyers can inspect the full range in person at our <a href="{{ store_url }}">saree wholesale store on Luxa Road, Varanasi</a>, with a 15-piece first order you can mix and match across fabrics.</p>
+  {%- when 'banarasi-georgette-saree-wholesaler' -%}
+    <p>Buying in bulk? Our <a href="{{ store_url }}">Varanasi wholesale store</a> stocks the complete Banarasi georgette range, with custom colours woven to order. Pick a shade from a Pantone code or swatch and we'll weave it for you.</p>
+  {%- when 'banarasi-tissue-saree-wholesaler' -%}
+    <p>Tissue silk moves fast in wedding season. Reserve stock early through our <a href="{{ store_url }}">wholesale saree store in Varanasi</a>, or set up a video-call session to pick pieces live from your own shop.</p>
+  {%- when 'banarasi-chiniya-silk-saree-wholesaler' -%}
+    <p>Chiniya silk is a Varanasi speciality, and we wholesale it from where it's made. Walk into our <a href="{{ store_url }}">Banarasi saree wholesale store near Godowlia, Varanasi</a> or order remotely with GST invoice and 24-hour dispatch.</p>
+  {%- when 'banarasi-chanderi-silk-saree-wholesaler' -%}
+    <p>Alongside Banarasi weaves, our <a href="{{ store_url }}">wholesale store in Varanasi</a> stocks chanderi at trade prices: one supplier, one GST invoice, one dispatch for your entire mixed order.</p>
+  {%- when 'banarasi-crepe-silk-saree-wholesaler' -%}
+    <p>Add crepe to a mixed wholesale order. The 15-piece first-order minimum works across every fabric at our <a href="{{ store_url }}">Varanasi saree wholesale store</a>.</p>
+  {%- when 'banarasi-chiffon-saree-wholesaler' -%}
+    <p>See how our chiffons drape before you commit: book a video-call buying session with our <a href="{{ store_url }}">Varanasi wholesale store on Luxa Road</a> and pick pieces live.</p>
+  {%- when 'banarasi-tussar-silk-saree-wholesaler' -%}
+    <p>Our tussar range is curated at our Varanasi store alongside the handloom Banarasi collection. Visit the <a href="{{ store_url }}">wholesale Banarasi saree manufacturer store on Luxa Road</a> or order pan-India with tracking.</p>
+  {%- when 'banarasi-cotton-silk-saree-wholesaler' -%}
+    <p>Cotton-silk is the volume seller for most boutiques. Stock it at trade prices from our <a href="{{ store_url }}">saree wholesale store in Ramapura, Varanasi</a>, and reorder with no minimum.</p>
+  {%- when 'dola-silk-saree-wholesaler-and-manufacturer' -%}
+    <p>Dola silk's soft sheen makes it an easy boutique bestseller. Source it wholesale alongside our handloom Banarasi range at our <a href="{{ store_url }}">Banarasi saree wholesale store in Varanasi</a>, with a 15-piece first order, GST invoice and 24-hour dispatch.</p>
+  {%- when 'satin-banarasi-saree-wholesaler' -%}
+    <p>Satin Banarasi drapes with a glossy finish that sells itself. Add it to a mixed wholesale order at our <a href="{{ store_url }}">wholesale store on Luxa Road in Varanasi</a> and pair it with custom-colour weaves woven to order.</p>
+  {%- when 'linen-banarasi-saree-wholesaler' -%}
+    <p>Linen Banarasi is the breathable pick for summer stock. Buy it at trade prices from our <a href="{{ store_url }}">Priyuja wholesale store in Varanasi</a>, and mix and match with silks across your first 15-piece order.</p>
+{%- endcase -%}

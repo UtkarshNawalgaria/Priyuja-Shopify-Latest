@@ -1,30 +1,4 @@
 {%- assign s = section.settings -%}
-<style>
-  #shopify-section-{{ section.id }} .pjf { background: var(--pj-raised); border-top: 1px solid var(--pj-line); padding: 72px 0 32px; }
-  #shopify-section-{{ section.id }} .pjf__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr); gap: 40px; }
-  #shopify-section-{{ section.id }} .pjf__logo img { width: 120px; height: auto; margin-bottom: 16px; }
-  #shopify-section-{{ section.id }} .pjf__logo-text { display: inline-block; margin-bottom: 16px; font-family: var(--pj-serif); font-size: 28px; font-weight: 600; color: var(--pj-accent); text-decoration: none; }
-  #shopify-section-{{ section.id }} .pjf h2 { font-size: 14px; margin-bottom: 16px; }
-  #shopify-section-{{ section.id }} .pjf h2 a { text-decoration: none; }
-  #shopify-section-{{ section.id }} .pjf h2 a:hover { color: var(--pj-accent); }
-  #shopify-section-{{ section.id }} .pjf li { margin-bottom: 10px; }
-  #shopify-section-{{ section.id }} .pjf li a,
-  #shopify-section-{{ section.id }} .pjf address,
-  #shopify-section-{{ section.id }} .pjf li span { font-size: 14px; line-height: 1.55; color: var(--pj-ink-2); text-decoration: none; font-variant-numeric: tabular-nums; }
-  #shopify-section-{{ section.id }} .pjf li a:hover { color: var(--pj-ink); }
-  #shopify-section-{{ section.id }} .pjf address span { display: block; margin-top: 8px; }
-  #shopify-section-{{ section.id }} .pjf__base { display: flex; justify-content: space-between; gap: 24px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--pj-line); }
-  @media (max-width: 1000px) {
-    #shopify-section-{{ section.id }} .pjf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #shopify-section-{{ section.id }} .pjf__brand { grid-column: 1 / -1; }
-  }
-  @media (max-width: 600px) {
-    #shopify-section-{{ section.id }} .pjf { padding-top: 48px; }
-    #shopify-section-{{ section.id }} .pjf__grid { grid-template-columns: 1fr; gap: 32px; }
-    #shopify-section-{{ section.id }} .pjf__base { flex-direction: column; gap: 8px; margin-top: 40px; }
-  }
-</style>
-
 <footer class="pj pjf">
   <div class="pj-wrap">
     <div class="pjf__grid">
@@ -34,41 +8,43 @@
         {%- else -%}
           <a class="pjf__logo-text" href="{{ routes.root_url }}">{{ s.brand_name | default: shop.name }}</a>
         {%- endif -%}
-        {%- if s.tagline != blank -%}<p class="pj-small" style="max-width: 280px;">{{ s.tagline }}</p>{%- endif -%}
+        {%- if s.tagline != blank -%}<p class="pj-small">{{ s.tagline }}</p>{%- endif -%}
       </div>
 
       <div>
-        <h2>Sarees</h2>
+        <h2>{{ s.menu_heading | default: 'Sarees' }}</h2>
         <ul>
-          {%- if s.menu != blank and linklists[s.menu].links.size > 0 -%}
-            {%- for link in linklists[s.menu].links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
-          {%- else -%}
-            <li><a href="/pages/katan-banarasi-silk-saree-wholesaler">Katan silk</a></li>
-            <li><a href="/pages/banarasi-organza-saree-wholesaler">Organza</a></li>
-            <li><a href="/pages/banarasi-georgette-saree-wholesaler">Georgette</a></li>
-            <li><a href="/pages/banarasi-tissue-saree-wholesaler">Tissue</a></li>
-            <li><a href="/pages/best-wholesale-saree-store-in-varanasi">Wholesale in Varanasi</a></li>
-          {%- endif -%}
+          {%- for link in linklists[s.menu].links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
         </ul>
       </div>
 
-      <div>
-        <h2>{%- if s.varanasi_url != blank -%}<a href="{{ s.varanasi_url }}">{{ s.varanasi_label | default: 'Varanasi store' }}</a>{%- else -%}{{ s.varanasi_label | default: 'Varanasi store' }}{%- endif -%}</h2>
-        <address>
-          {{ s.varanasi_address }}
-          {%- if s.varanasi_hours != blank -%}<span>{{ s.varanasi_hours }}</span>{%- endif -%}
-          {%- if s.varanasi_phone != blank -%}<span><a href="tel:{{ s.varanasi_phone | remove: ' ' }}">{{ s.varanasi_phone }}</a></span>{%- endif -%}
-        </address>
-      </div>
-
-      <div>
-        <h2>{%- if s.mumbai_url != blank -%}<a href="{{ s.mumbai_url }}">{{ s.mumbai_label | default: 'Mumbai store' }}</a>{%- else -%}{{ s.mumbai_label | default: 'Mumbai store' }}{%- endif -%}</h2>
-        <address>
-          {{ s.mumbai_address }}
-          {%- if s.mumbai_hours != blank -%}<span>{{ s.mumbai_hours }}</span>{%- endif -%}
-          {%- if s.mumbai_phone != blank -%}<span><a href="tel:{{ s.mumbai_phone | remove: ' ' }}">{{ s.mumbai_phone }}</a></span>{%- endif -%}
-        </address>
-      </div>
+      {%- for i in (1..2) -%}
+        {%- liquid
+          if i == 1
+            assign label = s.varanasi_label
+            assign url = s.varanasi_url
+            assign address = s.varanasi_address
+            assign hours = s.varanasi_hours
+            assign phone = s.varanasi_phone
+          else
+            assign label = s.mumbai_label
+            assign url = s.mumbai_url
+            assign address = s.mumbai_address
+            assign hours = s.mumbai_hours
+            assign phone = s.mumbai_phone
+          endif
+        -%}
+        {%- if label != blank -%}
+          <div>
+            <h2>{%- if url != blank -%}<a href="{{ url }}">{{ label }}</a>{%- else -%}{{ label }}{%- endif -%}</h2>
+            <address>
+              {{ address }}
+              {%- if hours != blank -%}<span>{{ hours }}</span>{%- endif -%}
+              {%- if phone != blank -%}<span><a href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a></span>{%- endif -%}
+            </address>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
 
       <div>
         <h2>Company</h2>
@@ -77,13 +53,14 @@
           {%- if s.mumbai_gst != blank -%}<li><span>GSTIN {{ s.mumbai_gst }}</span></li>{%- endif -%}
           {%- if s.varanasi_gst != blank -%}<li><span>GSTIN {{ s.varanasi_gst }}</span></li>{%- endif -%}
           {%- if s.instagram != blank -%}<li><a href="https://www.instagram.com/{{ s.instagram | remove: '@' }}/" target="_blank" rel="noopener">{{ s.instagram }}</a></li>{%- endif -%}
+          {%- for link in linklists[s.legal_menu].links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
         </ul>
       </div>
     </div>
 
     <div class="pjf__base">
-      <p class="pj-meta">© {{ 'now' | date: '%Y' }} {{ s.brand_name | default: 'Priyuja' }}{%- if s.copyright_text != blank %} · {{ s.copyright_text }}{%- endif -%}</p>
-      <p class="pj-meta">Prices exclude GST. Advance payment only.</p>
+      <p class="pj-meta">© {{ 'now' | date: '%Y' }} {{ s.brand_name | default: shop.name }}{%- if s.copyright_text != blank %} · {{ s.copyright_text }}{%- endif -%}</p>
+      {%- if s.base_note != blank -%}<p class="pj-meta">{{ s.base_note }}</p>{%- endif -%}
     </div>
   </div>
 </footer>
@@ -202,16 +179,33 @@
       "default": "@priyujafashion"
     },
     {
+      "type": "text",
+      "id": "menu_heading",
+      "label": "Menu heading",
+      "default": "Sarees"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Company links",
+      "info": "Optional, for policy pages."
+    },
+    {
       "type": "link_list",
       "id": "menu",
-      "label": "Sarees menu",
-      "info": "Optional. Without it the footer lists the main fabric pages."
+      "label": "Sarees menu"
     },
     {
       "type": "text",
       "id": "copyright_text",
       "label": "Copyright suffix",
       "default": "Powered by Olivecloud"
+    },
+    {
+      "type": "text",
+      "id": "base_note",
+      "label": "Note at the bottom",
+      "default": "Prices exclude GST. Advance payment only."
     }
   ],
   "presets": [

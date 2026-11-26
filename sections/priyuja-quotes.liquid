@@ -1,0 +1,146 @@
+{%- assign s = section.settings -%}
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="pj-wrap">
+    {%- render 'priyuja-section-head', label: s.label, heading: s.heading, intro: s.intro -%}
+    <ul class="pj-cols pj-quotes{% if s.feature_first %} pj-quotes--feature{% endif %}">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <blockquote>{{ block.settings.quote }}</blockquote>
+          <p class="pj-meta"><span class="pj-quotes__who">{{ block.settings.name }}</span>{{ block.settings.detail }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Priyuja - Quotes",
+  "tag": "div",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Boutique owners"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What our buyers say"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": ""
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_first",
+      "label": "Show the first quote larger",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "ground"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "Detail",
+          "info": "For example Boutique owner, Jaipur"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Priyuja - Quotes",
+      "blocks": [
+        {
+          "type": "quote"
+        },
+        {
+          "type": "quote"
+        },
+        {
+          "type": "quote"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

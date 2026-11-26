@@ -1,77 +1,78 @@
 {%- assign s = section.settings -%}
-<style>
-  #shopify-section-{{ section.id }} .pj-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  #shopify-section-{{ section.id }} .pj-store { display: flex; flex-direction: column; background: var(--pj-paper); border: 1px solid var(--pj-line); border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .16s var(--pj-ease); }
-  #shopify-section-{{ section.id }} a.pj-store:hover { border-color: var(--pj-line-2); }
-  #shopify-section-{{ section.id }} .pj-store img,
-  #shopify-section-{{ section.id }} .pj-store svg.placeholder-svg { width: 100%; height: 400px; object-fit: cover; background: var(--pj-raised); transition: opacity .16s var(--pj-ease); }
-  #shopify-section-{{ section.id }} a.pj-store:hover img { opacity: .94; }
-  #shopify-section-{{ section.id }} .pj-store__body { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 32px; }
-  #shopify-section-{{ section.id }} .pj-store .pj-d3 { font-size: 32px; transition: color .16s var(--pj-ease); }
-  #shopify-section-{{ section.id }} a.pj-store:hover .pj-d3 { color: var(--pj-accent); }
-  #shopify-section-{{ section.id }} .pj-store dl { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px 24px; margin: 12px 0 8px; padding-top: 20px; border-top: 1px solid var(--pj-line); }
-  #shopify-section-{{ section.id }} .pj-store dt { font-size: 13px; color: var(--pj-ink-3); }
-  #shopify-section-{{ section.id }} .pj-store dd { margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--pj-ink); font-variant-numeric: tabular-nums; }
-  #shopify-section-{{ section.id }} .pj-store dd + dt { margin-top: 12px; }
-  #shopify-section-{{ section.id }} .pj-store__go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 500; color: var(--pj-ink); }
-  #shopify-section-{{ section.id }} .pj-store__go .pj-ic { width: 16px; height: 16px; transition: transform .16s var(--pj-ease); }
-  #shopify-section-{{ section.id }} a.pj-store:hover .pj-store__go .pj-ic { transform: translateX(2px); }
-  @media (max-width: 900px) {
-    #shopify-section-{{ section.id }} .pj-stores,
-    #shopify-section-{{ section.id }} .pj-store dl { grid-template-columns: 1fr; }
-    #shopify-section-{{ section.id }} .pj-store img,
-    #shopify-section-{{ section.id }} .pj-store svg.placeholder-svg { height: 280px; }
-    #shopify-section-{{ section.id }} .pj-store__body { padding: 24px; }
-  }
-</style>
-
-<section class="pj pj-sec" id="stores">
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
   <div class="pj-wrap">
-    {%- if s.heading != blank -%}
-      <div class="pj-head">
-        <div>
-          {%- if s.section_label != blank -%}<p class="pj-label">{{ s.section_label }}</p>{%- endif -%}
-          <h2 class="pj-d2">{{ s.heading }}</h2>
-        </div>
-        {%- if s.intro != blank -%}<p class="pj-body">{{ s.intro }}</p>{%- endif -%}
-      </div>
-    {%- endif -%}
-
+    {%- render 'priyuja-section-head', label: s.label, heading: s.heading, intro: s.intro -%}
     <div class="pj-stores">
       {%- for block in section.blocks -%}
-        {%- liquid
-          assign b = block.settings
-          assign tag = 'div'
-          if b.url != blank
-            assign tag = 'a'
-          endif
-        -%}
-        <{{ tag }} class="pj-store"{% if b.url != blank %} href="{{ b.url }}"{% endif %} {{ block.shopify_attributes }}>
-          {%- if b.image != blank -%}
-            {{ b.image | image_url: width: 1200 | image_tag: widths: '500, 800, 1200', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'lazy', alt: b.image.alt | default: b.name, style: b.image_position }}
-          {%- else -%}
-            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-          {%- endif -%}
-          <div class="pj-store__body">
-            {%- if b.label != blank -%}<p class="pj-label">{{ b.label }}</p>{%- endif -%}
-            <h3 class="pj-d3">{{ b.name }}</h3>
-            {%- if b.description != blank -%}<p class="pj-small">{{ b.description }}</p>{%- endif -%}
-            {%- if b.address != blank or b.hours != blank or b.phone != blank -%}
-              <dl>
-                <div>
-                  {%- if b.address != blank -%}<dt>Address</dt><dd>{{ b.address }}</dd>{%- endif -%}
-                </div>
-                <div>
-                  {%- if b.hours != blank -%}<dt>Open</dt><dd>{{ b.hours }}</dd>{%- endif -%}
-                  {%- if b.phone != blank -%}<dt>Phone</dt><dd>{{ b.phone }}</dd>{%- endif -%}
-                </div>
-              </dl>
+        {%- assign b = block.settings -%}
+        {%- case block.type -%}
+          {%- when 'store' -%}
+            {%- if b.url != blank -%}<a class="pj-store" href="{{ b.url }}" {{ block.shopify_attributes }}>{%- else -%}<div class="pj-store" {{ block.shopify_attributes }}>{%- endif -%}
+              {%- if b.map_embed_url != blank and b.image == blank -%}
+                <iframe class="pj-store__map" src="{{ b.map_embed_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {{ b.name | escape }}"></iframe>
+              {%- else -%}
+                {%- render 'priyuja-media', image: b.image, alt: b.name, position: b.image_position, sizes: '(min-width: 900px) 50vw, 100vw' -%}
+              {%- endif -%}
+              <div class="pj-store__body">
+                {%- if b.label != blank -%}<p class="pj-label">{{ b.label }}</p>{%- endif -%}
+                <h3 class="pj-d3">{{ b.name }}</h3>
+                {%- if b.description != blank -%}<p class="pj-small">{{ b.description }}</p>{%- endif -%}
+                <dl>
+                  <div>{%- if b.address != blank -%}<dt>Address</dt><dd>{{ b.address }}</dd>{%- endif -%}</div>
+                  <div>
+                    {%- if b.hours != blank -%}<dt>Open</dt><dd>{{ b.hours }}</dd>{%- endif -%}
+                    {%- if b.phone != blank -%}<dt>Phone</dt><dd>{{ b.phone }}</dd>{%- endif -%}
+                    {%- if b.gstin != blank -%}<dt>GSTIN</dt><dd>{{ b.gstin }}</dd>{%- endif -%}
+                  </div>
+                </dl>
+                {%- if b.url != blank and b.link_text != blank -%}<span class="pj-go">{{ b.link_text }}{% render 'priyuja-icon', name: 'arrow-right' %}</span>{%- endif -%}
+              </div>
+            {%- if b.url != blank -%}</a>{%- else -%}</div>{%- endif -%}
+
+            {%- if b.include_schema -%}
+              <script type="application/ld+json">
+                {
+                  "@context": "https://schema.org",
+                  "@type": "Store",
+                  "name": {{ b.schema_name | default: b.name | json }},
+                  {%- if b.schema_description != blank %}"description": {{ b.schema_description | json }},{% endif %}
+                  {%- if b.image != blank %}"image": {{ b.image | image_url: width: 1200 | prepend: 'https:' | json }},{% endif %}
+                  "url": {{ shop.url | append: request.path | json }},
+                  "telephone": {{ b.phone | json }},
+                  "priceRange": "₹₹",
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": {{ b.street_address | json }},
+                    "addressLocality": {{ b.locality | json }},
+                    "addressRegion": {{ b.region | json }},
+                    "postalCode": {{ b.postal_code | json }},
+                    "addressCountry": "IN"
+                  },
+                  {%- if b.latitude != blank and b.longitude != blank -%}
+                  "geo": { "@type": "GeoCoordinates", "latitude": {{ b.latitude }}, "longitude": {{ b.longitude }} },
+                  {%- endif -%}
+                  "openingHoursSpecification": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                    "opens": {{ b.opens | default: '10:00' | json }},
+                    "closes": {{ b.closes | default: '20:00' | json }}
+                  },
+                  {%- if b.gstin != blank %}"taxID": {{ b.gstin | json }},{% endif %}
+                  "parentOrganization": { "@type": "Organization", "name": "Priyuja", "legalName": {{ b.legal_name | json }}, "url": {{ shop.url | json }} },
+                  "sameAs": ["https://www.instagram.com/priyujafashion"]
+                }
+              </script>
             {%- endif -%}
-            {%- if b.url != blank and b.link_text != blank -%}
-              <span class="pj-store__go">{{ b.link_text }}{% render 'priyuja-icon', name: 'arrow-right' %}</span>
-            {%- endif -%}
-          </div>
-        </{{ tag }}>
+
+          {%- when 'panel' -%}
+            <div class="pj-panel" {{ block.shopify_attributes }}>
+              {%- if b.label != blank -%}<p class="pj-label">{{ b.label }}</p>{%- endif -%}
+              <h3 class="pj-d3">{{ b.heading }}</h3>
+              {%- if b.text != blank -%}<p class="pj-body">{{ b.text }}</p>{%- endif -%}
+              {%- if b.meta != blank -%}<p class="pj-meta">{{ b.meta }}</p>{%- endif -%}
+              <div class="pj-actions">{%- render 'priyuja-button', text: b.button_text, url: b.button_url, style: 'secondary', icon: b.button_icon -%}</div>
+            </div>
+        {%- endcase -%}
       {%- endfor -%}
     </div>
   </div>
@@ -81,38 +82,305 @@
 {
   "name": "Priyuja - Stores",
   "tag": "div",
-  "class": "priyuja-section",
   "max_blocks": 4,
   "settings": [
-    { "type": "text", "id": "section_label", "label": "Label", "default": "Our stores" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Rather see it in person? Visit us in Varanasi or Mumbai" },
-    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Both stores sell wholesale from 15 pieces. Walk in, or book a video call with either one." }
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Our stores"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Rather see it in person? Visit us in Varanasi or Mumbai"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "ground"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
+    }
   ],
   "blocks": [
     {
       "type": "store",
       "name": "Store",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Photo" },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
         {
           "type": "select",
           "id": "image_position",
           "label": "Photo focus",
-          "default": "object-position: 50% 50%",
           "options": [
-            { "value": "object-position: 50% 12%", "label": "Top" },
-            { "value": "object-position: 50% 50%", "label": "Centre" },
-            { "value": "object-position: 50% 88%", "label": "Bottom" }
-          ]
+            {
+              "value": "50% 15%",
+              "label": "Top"
+            },
+            {
+              "value": "50% 30%",
+              "label": "Upper"
+            },
+            {
+              "value": "50% 50%",
+              "label": "Centre"
+            },
+            {
+              "value": "50% 80%",
+              "label": "Bottom"
+            }
+          ],
+          "default": "50% 50%"
         },
-        { "type": "text", "id": "label", "label": "Label", "info": "For example: Varanasi · weaving house and shop" },
-        { "type": "text", "id": "name", "label": "Store name", "default": "Priyuja" },
-        { "type": "textarea", "id": "description", "label": "Description" },
-        { "type": "textarea", "id": "address", "label": "Address" },
-        { "type": "text", "id": "hours", "label": "Opening hours", "default": "Mon–Sat, 10 am – 8 pm" },
-        { "type": "text", "id": "phone", "label": "Phone" },
-        { "type": "url", "id": "url", "label": "Store page", "info": "Leave empty until the store page exists. The card is not clickable without it." },
-        { "type": "text", "id": "link_text", "label": "Link text", "default": "Visit the store" }
+        {
+          "type": "url",
+          "id": "map_embed_url",
+          "label": "Map embed link",
+          "info": "Shown when there is no photo."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Store name",
+          "default": "Priyuja"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Address"
+        },
+        {
+          "type": "text",
+          "id": "hours",
+          "label": "Opening hours",
+          "default": "Mon–Sat, 10 am – 8 pm"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone"
+        },
+        {
+          "type": "text",
+          "id": "gstin",
+          "label": "GSTIN"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Store page",
+          "info": "Leave empty until the page exists. The card is not clickable without it."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text",
+          "default": "Visit the store"
+        },
+        {
+          "type": "header",
+          "content": "Structured data for Google"
+        },
+        {
+          "type": "checkbox",
+          "id": "include_schema",
+          "label": "Add store structured data",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "schema_name",
+          "label": "Business name"
+        },
+        {
+          "type": "textarea",
+          "id": "schema_description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "street_address",
+          "label": "Street address"
+        },
+        {
+          "type": "text",
+          "id": "locality",
+          "label": "City"
+        },
+        {
+          "type": "text",
+          "id": "region",
+          "label": "State"
+        },
+        {
+          "type": "text",
+          "id": "postal_code",
+          "label": "PIN code"
+        },
+        {
+          "type": "text",
+          "id": "latitude",
+          "label": "Latitude"
+        },
+        {
+          "type": "text",
+          "id": "longitude",
+          "label": "Longitude"
+        },
+        {
+          "type": "text",
+          "id": "opens",
+          "label": "Opens",
+          "default": "10:00"
+        },
+        {
+          "type": "text",
+          "id": "closes",
+          "label": "Closes",
+          "default": "20:00"
+        },
+        {
+          "type": "text",
+          "id": "legal_name",
+          "label": "Registered company name",
+          "default": "The Nawalgaria Collective Pvt Ltd"
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "name": "Info panel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Can’t travel?"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Book a video-call buying session"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Small note"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button",
+          "default": "Book a video call"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "button_icon",
+          "label": "Button icon",
+          "options": [
+            {
+              "value": "",
+              "label": "Automatic"
+            },
+            {
+              "value": "video",
+              "label": "Video call"
+            },
+            {
+              "value": "message",
+              "label": "Message"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            }
+          ],
+          "default": ""
+        }
       ]
     }
   ],
@@ -120,8 +388,12 @@
     {
       "name": "Priyuja - Stores",
       "blocks": [
-        { "type": "store", "settings": { "label": "Varanasi · weaving house and shop", "name": "Priyuja Banaras, Luxa Road", "link_text": "Visit the Varanasi store" } },
-        { "type": "store", "settings": { "label": "Mumbai · wholesale counter", "name": "Priyuja, Kalbadevi", "link_text": "Visit the Mumbai store" } }
+        {
+          "type": "store"
+        },
+        {
+          "type": "store"
+        }
       ]
     }
   ]

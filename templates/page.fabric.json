@@ -8,142 +8,297 @@
  * ------------------------------------------------------------
  */
 {
+  "layout": "priyuja",
   "sections": {
     "breadcrumb": {
       "type": "priyuja-breadcrumb",
       "settings": {
         "mid_label": "Wholesale",
-        "mid_url": "/pages/wholesale",
-        "current_label": "",
-        "section_padding": "medium"
+        "mid_url": "/pages/wholesale"
       }
     },
     "hero": {
-      "type": "priyuja-fabric-hero",
+      "type": "priyuja-hero",
       "settings": {
-        "whatsapp_url": "",
-        "video_call_url": "",
-        "container_width": "default",
-        "section_padding": "medium",
-        "reverse_columns": false,
-        "heading_size": "medium"
+        "source": "fabric",
+        "button_text": "Enquire on WhatsApp",
+        "button_url": "https://wa.me/919112044277?text=Hi%20Priyuja%2C%20I%27m%20a%20boutique%20owner%20and%20I%27d%20like%20to%20explore%20your%20wholesale%20collection.",
+        "button_2_text": "Book a video call",
+        "button_2_url": "https://wa.me/919112044277?text=Hi%20Priyuja%2C%20I%27d%20like%20to%20book%20a%20video%20call.",
+        "image_ratio": "portrait",
+        "image_position": "50% 30%",
+        "background": "ground",
+        "padding": "normal"
       }
     },
     "facts": {
-      "type": "priyuja-fabric-facts",
+      "type": "priyuja-facts",
       "settings": {
-        "whatsapp_url": "",
-        "container_width": "default",
-        "section_padding": "medium",
-        "desktop_columns": 4,
-        "heading_size": "medium"
+        "source": "fabric",
+        "label": "At a glance",
+        "style": "panel",
+        "label_position": "top",
+        "background": "ground",
+        "padding": "compact"
       }
     },
     "about": {
-      "type": "priyuja-fabric-about",
+      "type": "priyuja-media-text",
       "settings": {
-        "container_width": "default",
-        "section_padding": "medium",
-        "reverse_columns": false,
-        "heading_size": "medium"
+        "source": "fabric_about",
+        "label": "About the weave",
+        "image_ratio": "portrait",
+        "image_side": "left",
+        "align": "center",
+        "background": "ground",
+        "padding": "normal"
       }
     },
     "process": {
-      "type": "priyuja-fabric-process",
+      "type": "priyuja-rich-text",
       "settings": {
-        "container_width": "default",
-        "section_padding": "medium",
-        "heading_size": "medium"
+        "source": "fabric_how_its_made",
+        "layout": "aside",
+        "label": "The craft",
+        "heading": "How [fabric] is made",
+        "background": "raised",
+        "padding": "spacious"
       }
     },
     "types": {
-      "type": "priyuja-fabric-types",
+      "type": "priyuja-features",
       "settings": {
-        "container_width": "default",
-        "section_padding": "medium",
-        "desktop_columns": 4,
-        "heading_size": "medium"
+        "source": "fabric_types",
+        "label": "Variety",
+        "heading": "Types of [fabric]",
+        "columns": "4",
+        "numbered": true,
+        "title_style": "serif",
+        "background": "ground",
+        "padding": "normal"
       }
     },
     "lookbook": {
-      "type": "priyuja-fabric-lookbook",
+      "type": "priyuja-cards",
       "settings": {
-        "container_width": "default",
-        "section_padding": "medium",
-        "desktop_columns": 3,
-        "heading_size": "medium"
+        "source": "fabric_gallery",
+        "layout": "grid",
+        "columns": "3",
+        "image_ratio": "portrait",
+        "show_text": false,
+        "label": "Lookbook",
+        "heading": "In our collection",
+        "background": "ground",
+        "padding": "normal"
       }
     },
     "care": {
-      "type": "priyuja-fabric-care",
+      "type": "priyuja-rich-text",
       "settings": {
-        "container_width": "default",
-        "section_padding": "medium",
-        "heading_size": "medium"
+        "source": "fabric_care",
+        "label": "For boutique owners",
+        "heading": "Styling and care to pass on to your customers",
+        "intro": "Know how to style and care for each fabric, so you can guide customers with confidence and keep every saree perfect until it sells.",
+        "background": "raised",
+        "padding": "spacious"
       }
     },
     "terms": {
-      "type": "priyuja-wholesale-terms-grid",
+      "type": "priyuja-terms",
       "settings": {
         "heading": "Wholesale terms",
-        "term_1_label": "First order MOQ",
-        "term_1_value": "15 pieces — mix & match",
-        "term_2_label": "Pricing",
-        "term_2_value": "From ₹1,000 per saree",
-        "term_3_label": "Payment",
-        "term_3_value": "100% advance · no COD",
-        "term_4_label": "Dispatch",
-        "term_4_value": "Within 24 hrs · pan-India",
-        "term_5_label": "Invoice",
-        "term_5_value": "GST invoice every order",
-        "term_6_label": "Reorders",
-        "term_6_value": "No minimum quantity"
-      }
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "terms-1": {
+          "type": "term",
+          "settings": {
+            "label": "First order MOQ",
+            "value": "15 pieces — mix & match"
+          }
+        },
+        "terms-2": {
+          "type": "term",
+          "settings": {
+            "label": "Pricing",
+            "value": "From ₹1,000 per saree"
+          }
+        },
+        "terms-3": {
+          "type": "term",
+          "settings": {
+            "label": "Payment",
+            "value": "100% advance · no COD"
+          }
+        },
+        "terms-4": {
+          "type": "term",
+          "settings": {
+            "label": "Dispatch",
+            "value": "Within 24 hrs · pan-India"
+          }
+        },
+        "terms-5": {
+          "type": "term",
+          "settings": {
+            "label": "Invoice",
+            "value": "GST invoice every order"
+          }
+        },
+        "terms-6": {
+          "type": "term",
+          "settings": {
+            "label": "Reorders",
+            "value": "No minimum quantity"
+          }
+        }
+      },
+      "block_order": [
+        "terms-1",
+        "terms-2",
+        "terms-3",
+        "terms-4",
+        "terms-5",
+        "terms-6"
+      ]
     },
     "how-it-works": {
-      "type": "priyuja-how-it-works",
+      "type": "priyuja-steps",
       "settings": {
-        "section_label": "The Process",
-        "h2_line1": "How Ordering",
-        "h2_line2": "Works",
-        "descriptor": "From your first WhatsApp message to doorstep delivery — our streamlined process is designed for busy boutique owners."
-      }
+        "label": "How ordering works",
+        "heading": "From one WhatsApp message to sarees at your door",
+        "background": "ground",
+        "padding": "normal",
+        "anchor": "how-it-works"
+      },
+      "blocks": {
+        "how-it-works-1": {
+          "type": "step",
+          "settings": {
+            "title": "Message us on WhatsApp",
+            "text": "Tell us about your boutique, your customers and the styles you’re looking for.",
+            "detail": "Reply within 30 minutes in business hours"
+          }
+        },
+        "how-it-works-2": {
+          "type": "step",
+          "settings": {
+            "title": "Browse on a video call",
+            "text": "See the full collection live, ask questions, compare fabrics and pick your pieces.",
+            "detail": "No showroom visit needed"
+          }
+        },
+        "how-it-works-3": {
+          "type": "step",
+          "settings": {
+            "title": "Confirm and pay",
+            "text": "Finalise quantities and pay. First order is 15 pieces, in any mix of designs.",
+            "detail": "Advance payment, no COD"
+          }
+        },
+        "how-it-works-4": {
+          "type": "step",
+          "settings": {
+            "title": "Dispatched in 24 hours",
+            "text": "Packed and sent within 24 hours of payment, delivered anywhere in India.",
+            "detail": "Tracked, pan-India delivery"
+          }
+        }
+      },
+      "block_order": [
+        "how-it-works-1",
+        "how-it-works-2",
+        "how-it-works-3",
+        "how-it-works-4"
+      ]
     },
     "faq": {
-      "type": "priyuja-fabric-faq",
+      "type": "priyuja-faq",
       "settings": {
-        "eyebrow": "FAQs",
+        "source": "fabric",
+        "label": "Questions",
         "heading": "Common questions",
-        "container_width": "default",
-        "section_padding": "medium",
-        "heading_size": "medium"
+        "background": "ground",
+        "padding": "normal"
       }
     },
     "related": {
-      "type": "priyuja-fabric-related",
+      "type": "priyuja-cards",
       "settings": {
-        "container_width": "default",
-        "section_padding": "medium"
+        "source": "all_fabrics",
+        "layout": "list",
+        "columns": "3",
+        "label": "Explore more",
+        "heading": "Other wholesale Banarasi fabrics",
+        "exclude_current": true,
+        "background": "ground",
+        "padding": "normal"
       }
     },
-    "varanasi-link": {
-      "type": "priyuja-fabric-varanasi-crosslink",
+    "store-note": {
+      "type": "priyuja-media-text",
       "settings": {
-        "container_width": "default",
-        "section_padding": "medium"
+        "source": "fabric_store_note",
+        "image": "shopify://shop_images/best_wholesale_saree_store_in_varanasi.jpg",
+        "image_ratio": "landscape",
+        "image_side": "right",
+        "label": "Buy at the source · Varanasi",
+        "heading": "See it on the shelf at our Luxa Road store",
+        "link_text": "Visit the Varanasi store",
+        "link_url": "/pages/best-wholesale-saree-store-in-varanasi",
+        "background": "ground",
+        "padding": "normal"
       }
     },
     "cta": {
-      "type": "priyuja-cta-band",
+      "type": "priyuja-cta",
       "settings": {
         "heading": "Ready to stock this fabric?",
-        "body": "Message us on WhatsApp to browse the collection via video call, get wholesale rates, and place your first order.",
-        "cta_text": "Enquire on WhatsApp",
-        "cta_url": "",
-        "container_width": "default",
-        "section_padding": "medium",
-        "heading_size": "medium"
-      }
+        "text": "Message us on WhatsApp to browse the collection via video call, get wholesale rates, and place your first order.",
+        "button_text": "Enquire on WhatsApp",
+        "button_url": "https://wa.me/919112044277?text=Hi%20Priyuja%2C%20I%27m%20a%20boutique%20owner%20and%20I%27d%20like%20to%20explore%20your%20wholesale%20collection.",
+        "button_2_text": "Book a video call",
+        "button_2_url": "https://wa.me/919112044277?text=Hi%20Priyuja%2C%20I%27d%20like%20to%20book%20a%20video%20call.",
+        "background": "band",
+        "padding": "spacious"
+      },
+      "blocks": {
+        "cta-1": {
+          "type": "detail",
+          "settings": {
+            "label": "WhatsApp and phone",
+            "value": "+91 91120 44277"
+          }
+        },
+        "cta-2": {
+          "type": "detail",
+          "settings": {
+            "label": "Video call slots",
+            "value": "Mon–Sat, 10 am – 8 pm"
+          }
+        },
+        "cta-3": {
+          "type": "detail",
+          "settings": {
+            "label": "Woven in",
+            "value": "Varanasi, Uttar Pradesh"
+          }
+        },
+        "cta-4": {
+          "type": "detail",
+          "settings": {
+            "label": "Dispatch from",
+            "value": "Varanasi and Mumbai"
+          }
+        }
+      },
+      "block_order": [
+        "cta-1",
+        "cta-2",
+        "cta-3",
+        "cta-4"
+      ]
     }
   },
   "order": [
@@ -159,7 +314,7 @@
     "how-it-works",
     "faq",
     "related",
-    "varanasi-link",
+    "store-note",
     "cta"
   ]
 }

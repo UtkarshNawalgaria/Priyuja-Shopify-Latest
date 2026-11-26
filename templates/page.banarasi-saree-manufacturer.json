@@ -1,0 +1,475 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "priyuja",
+  "sections": {
+    "announcement": {
+      "type": "priyuja-announcement",
+      "settings": {
+        "text": "Woven on our own looms in Varanasi · <strong>Manufacturer, not a reseller</strong> · Wholesale to boutiques · Custom colours to order · GST invoice"
+      }
+    },
+    "hero": {
+      "type": "priyuja-hero",
+      "settings": {
+        "label": "Loom-direct · Nearly 30 years in the trade",
+        "heading": "Banarasi Saree Manufacturer in Varanasi",
+        "text": "We don't buy sarees to resell, we weave them. Priyuja Banaras is a Banarasi saree manufacturer with our own looms in Varanasi, supplying pure handloom silk sarees wholesale to boutiques across India.",
+        "button_text": "Enquire on WhatsApp",
+        "button_url": "https://wa.me/919921544277",
+        "button_2_url": "https://wa.me/919921544277",
+        "image": "shopify://shop_images/banarasi_saree.jpg",
+        "image_ratio": "landscape",
+        "image_position": "50% 50%",
+        "background": "ground",
+        "padding": "normal"
+      }
+    },
+    "intro": {
+      "type": "priyuja-media-text",
+      "settings": {
+        "image": "shopify://shop_images/varanasi_store.png",
+        "image_ratio": "landscape",
+        "image_side": "left",
+        "align": "center",
+        "label": "At the loom",
+        "heading": "A manufacturer, not a trader",
+        "body": "<p>Most 'wholesalers' are really traders, they buy finished sarees from someone else and pass them on. Priyuja Banaras is a manufacturer. Our Banarasi sarees are woven on our own looms in Varanasi by karigars we work with directly, so we control the silk, the zari and the finish, and we can offer loom-direct prices no middleman can match.</p><p>For boutiques and resellers that means genuine handloom every time, first pick of new designs, and the freedom to have your own colours woven to order.</p>",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "intro-1": {
+          "type": "point",
+          "settings": {
+            "title": "Address",
+            "text": "1st Floor, D 47/195, Luxa Road, opposite PDR Mall, Ramapura, Varanasi, Uttar Pradesh 221010"
+          }
+        }
+      },
+      "block_order": [
+        "intro-1"
+      ]
+    },
+    "advantages": {
+      "type": "priyuja-features",
+      "settings": {
+        "label": "The at-source advantage",
+        "heading": "Why buy direct from the manufacturer",
+        "columns": "3",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "advantages-1": {
+          "type": "item",
+          "settings": {
+            "title": "Loom-direct pricing",
+            "text": "No trader, no middleman markup. You buy straight from the people who weave the saree."
+          }
+        },
+        "advantages-2": {
+          "type": "item",
+          "settings": {
+            "title": "Genuine handloom, verified at the loom",
+            "text": "Every pure-silk piece carries the Silk Mark of India. We check authenticity where it's made."
+          }
+        },
+        "advantages-3": {
+          "type": "item",
+          "settings": {
+            "title": "Your colours, woven to order",
+            "text": "Pick any shade from our card and we weave your Banarasi sarees to order, colours no one else stocks."
+          }
+        },
+        "advantages-4": {
+          "type": "item",
+          "settings": {
+            "title": "First pick of new designs",
+            "text": "Being at the source means you see fresh weaves before they reach the wider market."
+          }
+        },
+        "advantages-5": {
+          "type": "item",
+          "settings": {
+            "title": "Consistent quality and supply",
+            "text": "The same karigars, the same standards, order after order, so your boutique can reorder with confidence."
+          }
+        },
+        "advantages-6": {
+          "type": "item",
+          "settings": {
+            "title": "Proper business terms",
+            "text": "GST invoice on every order, 100% advance, and dispatch within 24 hours across India."
+          }
+        }
+      },
+      "block_order": [
+        "advantages-1",
+        "advantages-2",
+        "advantages-3",
+        "advantages-4",
+        "advantages-5",
+        "advantages-6"
+      ]
+    },
+    "process": {
+      "type": "priyuja-steps",
+      "settings": {
+        "label": "In our workshop",
+        "heading": "How a Banarasi saree is woven",
+        "intro": "Every piece passes through these stages at our Varanasi looms before it reaches your boutique.",
+        "background": "raised",
+        "padding": "spacious"
+      },
+      "blocks": {
+        "process-1": {
+          "type": "step",
+          "settings": {
+            "title": "Design & naksha",
+            "text": "A motif is drawn and a craftsman translates it into the naksha cards that tell the loom which threads to lift.",
+            "detail": "Where it starts"
+          }
+        },
+        "process-2": {
+          "type": "step",
+          "settings": {
+            "title": "Silk & dyeing",
+            "text": "Pure silk yarn is dyed to the chosen shade, including your custom colour, and tested for colour-fastness.",
+            "detail": "Your shade"
+          }
+        },
+        "process-3": {
+          "type": "step",
+          "settings": {
+            "title": "Handloom weaving",
+            "text": "Karigars weave the base and float the zari by hand. A richly worked Banarasi can take two to four weeks.",
+            "detail": "By hand"
+          }
+        },
+        "process-4": {
+          "type": "step",
+          "settings": {
+            "title": "QC, Silk Mark & dispatch",
+            "text": "Every saree is checked, Silk-Mark tagged where applicable, GST-invoiced and dispatched within 24 hours.",
+            "detail": "24-hr dispatch"
+          }
+        }
+      },
+      "block_order": [
+        "process-1",
+        "process-2",
+        "process-3",
+        "process-4"
+      ]
+    },
+    "fabrics": {
+      "type": "priyuja-cards",
+      "settings": {
+        "layout": "list",
+        "columns": "3",
+        "numbered": true,
+        "heading": "Banarasi weaves we manufacture",
+        "intro": "We weave the full range of Banarasi sarees in-house. Tap any weave for details and wholesale terms:",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "fabrics-1": {
+          "type": "card",
+          "settings": {
+            "title": "Katan Banarasi silk saree",
+            "url": "/pages/katan-banarasi-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-2": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi organza saree",
+            "url": "/pages/banarasi-organza-saree-wholesaler"
+          }
+        },
+        "fabrics-3": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi georgette saree",
+            "url": "/pages/banarasi-georgette-saree-wholesaler"
+          }
+        },
+        "fabrics-4": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi tissue saree",
+            "url": "/pages/banarasi-tissue-saree-wholesaler"
+          }
+        },
+        "fabrics-5": {
+          "type": "card",
+          "settings": {
+            "title": "Chiniya silk saree",
+            "url": "/pages/banarasi-chiniya-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-6": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi chanderi silk saree",
+            "url": "/pages/banarasi-chanderi-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-7": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi crepe silk saree",
+            "url": "/pages/banarasi-crepe-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-8": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi chiffon saree",
+            "url": "/pages/banarasi-chiffon-saree-wholesaler"
+          }
+        },
+        "fabrics-9": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi tussar silk saree",
+            "url": "/pages/banarasi-tussar-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-10": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi cotton-silk saree",
+            "url": "/pages/banarasi-cotton-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-11": {
+          "type": "card",
+          "settings": {
+            "title": "Satin Banarasi saree",
+            "url": "/pages/satin-banarasi-saree-wholesaler"
+          }
+        },
+        "fabrics-12": {
+          "type": "card",
+          "settings": {
+            "title": "Linen Banarasi saree",
+            "url": "/pages/linen-banarasi-saree-wholesaler"
+          }
+        }
+      },
+      "block_order": [
+        "fabrics-1",
+        "fabrics-2",
+        "fabrics-3",
+        "fabrics-4",
+        "fabrics-5",
+        "fabrics-6",
+        "fabrics-7",
+        "fabrics-8",
+        "fabrics-9",
+        "fabrics-10",
+        "fabrics-11",
+        "fabrics-12"
+      ]
+    },
+    "terms": {
+      "type": "priyuja-terms",
+      "settings": {
+        "heading": "Wholesale & manufacturing terms",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "terms-1": {
+          "type": "term",
+          "settings": {
+            "label": "First order MOQ",
+            "value": "15 pieces — mix & match any designs"
+          }
+        },
+        "terms-2": {
+          "type": "term",
+          "settings": {
+            "label": "Custom colour",
+            "value": "Woven to order, minimum per shade"
+          }
+        },
+        "terms-3": {
+          "type": "term",
+          "settings": {
+            "label": "Reorders",
+            "value": "No minimum quantity"
+          }
+        },
+        "terms-4": {
+          "type": "term",
+          "settings": {
+            "label": "Pricing",
+            "value": "Loom-direct, from ₹1,000 per saree"
+          }
+        },
+        "terms-5": {
+          "type": "term",
+          "settings": {
+            "label": "Invoice",
+            "value": "GST invoice on every order"
+          }
+        },
+        "terms-6": {
+          "type": "term",
+          "settings": {
+            "label": "Dispatch",
+            "value": "Ready stock within 24 hours, pan-India"
+          }
+        }
+      },
+      "block_order": [
+        "terms-1",
+        "terms-2",
+        "terms-3",
+        "terms-4",
+        "terms-5",
+        "terms-6"
+      ]
+    },
+    "visit": {
+      "type": "priyuja-stores",
+      "settings": {
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "visit-1": {
+          "type": "store",
+          "settings": {
+            "label": "Visit our store",
+            "name": "Priyuja Banaras, Luxa Road",
+            "address": "1st Floor, D 47/195, Luxa Road, opposite PDR Mall, Ramapura, Varanasi, Uttar Pradesh 221010",
+            "hours": "Mon–Sat, 10 am – 8 pm",
+            "phone": "+91 99215 44277",
+            "gstin": "09AADCO1764H1ZC",
+            "include_schema": true,
+            "schema_name": "Priyuja Banaras — Banarasi Saree Manufacturer, Varanasi",
+            "schema_description": "Banarasi saree manufacturer in Varanasi — pure handloom silk sarees woven on our own looms, wholesale to boutiques with custom-colour weaving to order.",
+            "street_address": "1st Floor, D 47/195, Luxa Road, opposite PDR Mall, Ramapura",
+            "locality": "Varanasi",
+            "region": "Uttar Pradesh",
+            "postal_code": "221010",
+            "legal_name": "The Nawalgaria Collective Pvt Ltd",
+            "map_embed_url": "https://www.google.com/maps?q=Priyuja%20Banaras%2C%20Luxa%20Road%2C%20Ramapura%2C%20Varanasi&output=embed"
+          }
+        },
+        "visit-2": {
+          "type": "panel",
+          "settings": {
+            "label": "Can’t travel?",
+            "heading": "Book a video-call buying session",
+            "text": "See the full collection live from your shop, pick ready stock or a custom shade, and confirm without coming to Varanasi.",
+            "meta": "Slots Mon–Sat, 10 AM – 8 PM",
+            "button_text": "Book a video call",
+            "button_url": "https://wa.me/919921544277",
+            "button_icon": "video"
+          }
+        }
+      },
+      "block_order": [
+        "visit-1",
+        "visit-2"
+      ]
+    },
+    "faq": {
+      "type": "priyuja-faq",
+      "settings": {
+        "label": "Questions",
+        "heading": "Manufacturer & wholesale questions",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "faq-1": {
+          "type": "faq",
+          "settings": {
+            "question": "Are you a Banarasi saree manufacturer or a reseller?",
+            "answer": "<p>We are a manufacturer. Our Banarasi sarees are woven on our own looms in Varanasi by karigars we work with directly, not bought finished from a trader. That is what lets us offer genuine handloom at loom-direct prices.</p>"
+          }
+        },
+        "faq-2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you sell wholesale to boutiques and resellers?",
+            "answer": "<p>Yes. We supply boutiques and shop owners across India at wholesale rates. First order minimum is 15 pieces (mix and match), with a GST invoice and 24-hour pan-India dispatch. Reorders have no minimum.</p>"
+          }
+        },
+        "faq-3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I get Banarasi sarees woven in my own colours?",
+            "answer": "<p>Yes. Because we manufacture in Varanasi, you can pick any shade from our colour card (or send a Pantone code or swatch) and we weave your design to order. A minimum quantity per shade applies, message us for the current requirement and lead time.</p>"
+          }
+        },
+        "faq-4": {
+          "type": "faq",
+          "settings": {
+            "question": "Are the sarees genuine handloom, and how do I know?",
+            "answer": "<p>Every pure-silk piece carries the Silk Mark of India, and because we verify at the loom you can be sure it is handwoven, not a powerloom copy. On genuine kadhwa weaving the motif threads are cut by hand and the back stays clean.</p>"
+          }
+        },
+        "faq-5": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the minimum order and how fast do you dispatch?",
+            "answer": "<p>First order is 15 pieces, mix and match. Ready stock dispatches within 24 hours pan-India with tracking. Custom-colour orders ship once weaving is complete, typically in a couple of weeks depending on the design.</p>"
+          }
+        },
+        "faq-6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you provide a GST invoice?",
+            "answer": "<p>Yes, a GST invoice is issued on every order, retail or wholesale. Our GSTIN is 09AADCO1764H1ZC.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq-1",
+        "faq-2",
+        "faq-3",
+        "faq-4",
+        "faq-5",
+        "faq-6"
+      ]
+    },
+    "cta": {
+      "type": "priyuja-cta",
+      "settings": {
+        "heading": "Order Banarasi sarees direct from the manufacturer",
+        "text": "Skip the middleman. Message us on WhatsApp for wholesale rates, the latest designs, and custom-colour weaving from our Varanasi looms.",
+        "button_text": "Message on WhatsApp",
+        "button_url": "https://wa.me/919921544277",
+        "background": "band",
+        "padding": "spacious"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "hero",
+    "intro",
+    "advantages",
+    "process",
+    "fabrics",
+    "terms",
+    "visit",
+    "faq",
+    "cta"
+  ]
+}

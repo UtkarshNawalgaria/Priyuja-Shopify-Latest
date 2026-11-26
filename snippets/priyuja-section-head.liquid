@@ -1,0 +1,17 @@
+{%- comment -%}
+  Section heading row used by every priyuja-* section.
+  Params: label, heading, intro, tag ('h1' or 'h2', default h2), size ('d1' or 'd2', default d2), stacked (true to put intro under heading)
+{%- endcomment -%}
+{%- liquid
+  assign tag = tag | default: 'h2'
+  assign size = size | default: 'd2'
+-%}
+{%- if heading != blank or label != blank -%}
+  <div class="pj-head{% if stacked or intro == blank %} pj-head--stacked{% endif %}">
+    <div>
+      {%- if label != blank -%}<p class="pj-label">{{ label }}</p>{%- endif -%}
+      {%- if heading != blank -%}<{{ tag }} class="pj-{{ size }}">{{ heading }}</{{ tag }}>{%- endif -%}
+    </div>
+    {%- if intro != blank -%}<p class="pj-body pj-head__intro">{{ intro }}</p>{%- endif -%}
+  </div>
+{%- endif -%}

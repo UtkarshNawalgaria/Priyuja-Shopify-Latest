@@ -1,175 +1,228 @@
 {%- liquid
   assign s = section.settings
-  assign title = s.h2_line1 | append: ' ' | append: s.h2_line2 | strip
+  assign groups = section.blocks | where: 'type', 'group'
+  assign terms = section.blocks | where: 'type', 'term'
 -%}
-<style>
-  #shopify-section-{{ section.id }} .pj-terms { display: grid; grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, minmax(0, 1fr)); background: var(--pj-paper); border: 1px solid var(--pj-line); border-radius: 12px; }
-  #shopify-section-{{ section.id }} .pj-terms__col { padding: 28px 28px 32px; border-left: 1px solid var(--pj-line); }
-  #shopify-section-{{ section.id }} .pj-terms__col:first-child { border-left: 0; }
-  #shopify-section-{{ section.id }} .pj-terms h3 { font-size: 15px; margin-bottom: 20px; }
-  #shopify-section-{{ section.id }} .pj-terms dt { font-size: 13px; color: var(--pj-ink-3); margin-top: 16px; }
-  #shopify-section-{{ section.id }} .pj-terms dt:first-child { margin-top: 0; }
-  #shopify-section-{{ section.id }} .pj-terms dd { margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--pj-ink); font-variant-numeric: tabular-nums; }
-  #shopify-section-{{ section.id }} .pj-terms__note { margin-top: 20px; max-width: 880px; }
-  #shopify-section-{{ section.id }} .pj-terms__note p { margin: 0; }
-  #shopify-section-{{ section.id }} .pj-terms__note strong { font-weight: 500; color: var(--pj-ink-2); }
-  @media (max-width: 900px) {
-    #shopify-section-{{ section.id }} .pj-terms { grid-template-columns: 1fr; }
-    #shopify-section-{{ section.id }} .pj-terms__col { border-left: 0; border-top: 1px solid var(--pj-line); padding: 24px; }
-    #shopify-section-{{ section.id }} .pj-terms__col:first-child { border-top: 0; }
-  }
-</style>
-
-<section class="pj pj-sec">
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
   <div class="pj-wrap">
-    <div class="pj-head">
-      <div>
-        {%- if s.section_label != blank -%}<p class="pj-label">{{ s.section_label }}</p>{%- endif -%}
-        <h2 class="pj-d2">{{ title }}</h2>
+    {%- render 'priyuja-section-head', label: s.label, heading: s.heading, intro: s.intro -%}
+
+    {%- if groups.size > 0 -%}
+      <div class="pj-terms" style="--pj-cols: {{ groups.size | at_most: 4 }};">
+        {%- for block in groups -%}
+          {%- assign b = block.settings -%}
+          <div class="pj-terms__group" {{ block.shopify_attributes }}>
+            <h3>{{ b.title }}</h3>
+            <dl>
+              {%- for i in (1..5) -%}
+                {%- liquid
+                  assign label_key = 'item_' | append: i | append: '_label'
+                  assign text_key = 'item_' | append: i | append: '_text'
+                -%}
+                {%- if b[text_key] != blank -%}<dt>{{ b[label_key] }}</dt><dd>{{ b[text_key] }}</dd>{%- endif -%}
+              {%- endfor -%}
+            </dl>
+          </div>
+        {%- endfor -%}
       </div>
-      {%- if s.intro != blank -%}<p class="pj-body">{{ s.intro }}</p>{%- endif -%}
-    </div>
-
-    <div class="pj-terms">
-      {%- for block in section.blocks -%}
-        {%- assign b = block.settings -%}
-        <div class="pj-terms__col" {{ block.shopify_attributes }}>
-          <h3>{{ b.title }}</h3>
-          <dl>
-            {%- for i in (1..5) -%}
-              {%- liquid
-                assign label_key = 'item_' | append: i | append: '_label'
-                assign text_key = 'item_' | append: i | append: '_text'
-              -%}
-              {%- if b[text_key] != blank -%}
-                <dt>{{ b[label_key] }}</dt>
-                <dd>{{ b[text_key] }}</dd>
-              {%- endif -%}
-            {%- endfor -%}
-          </dl>
-        </div>
-      {%- endfor -%}
-    </div>
-
-    {%- if s.bottom_note != blank -%}
-      <div class="pj-meta pj-terms__note">{{ s.bottom_note }}</div>
     {%- endif -%}
+
+    {%- if terms.size > 0 -%}
+      <dl class="pj-terms pj-terms--flat">
+        {%- for block in terms -%}
+          <div class="pj-terms__cell" {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd>{{ block.settings.value }}</dd></div>
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
+
+    {%- if s.note != blank -%}<div class="pj-meta pj-terms__note">{{ s.note }}</div>{%- endif -%}
   </div>
 </section>
 
 {% schema %}
 {
   "name": "Priyuja - Terms",
-  "tag": "section",
-  "class": "priyuja-section",
-  "max_blocks": 4,
+  "tag": "div",
+  "max_blocks": 12,
   "settings": [
     {
       "type": "text",
-      "id": "section_label",
-      "label": "Section Label",
-      "default": "Business Terms"
+      "id": "label",
+      "label": "Label",
+      "default": "Business terms"
     },
     {
       "type": "text",
-      "id": "h2_line1",
-      "label": "Heading Line 1",
-      "default": "Transparent Terms for"
-    },
-    {
-      "type": "text",
-      "id": "h2_line2",
-      "label": "Heading Line 2 (italic)",
-      "default": "Trusted Partnerships"
+      "id": "heading",
+      "label": "Heading",
+      "default": "Wholesale terms, in full"
     },
     {
       "type": "textarea",
       "id": "intro",
-      "label": "Intro Description",
-      "default": "We believe in clear, straightforward business terms. No hidden charges, no surprises — just honest wholesale partnerships built on mutual trust."
+      "label": "Intro",
+      "default": ""
     },
     {
       "type": "richtext",
-      "id": "bottom_note",
-      "label": "Bottom Note"
+      "id": "note",
+      "label": "Note below"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "ground"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
     }
   ],
   "blocks": [
     {
-      "type": "term_card",
-      "name": "Term Card",
+      "type": "group",
+      "name": "Column of terms",
       "settings": [
         {
           "type": "text",
-          "id": "icon",
-          "label": "Icon (emoji)",
-          "default": "📦",
-          "info": "Not shown in the current design."
-        },
-        {
-          "type": "text",
           "id": "title",
-          "label": "Card Title",
-          "default": "Card Title"
+          "label": "Title",
+          "default": "Order"
         },
         {
           "type": "text",
           "id": "item_1_label",
-          "label": "Item 1 Label",
-          "default": "Label"
+          "label": "Row 1 label"
         },
         {
           "type": "text",
           "id": "item_1_text",
-          "label": "Item 1 Text",
-          "default": "Description text"
+          "label": "Row 1 value"
         },
         {
           "type": "text",
           "id": "item_2_label",
-          "label": "Item 2 Label"
+          "label": "Row 2 label"
         },
         {
           "type": "text",
           "id": "item_2_text",
-          "label": "Item 2 Text"
+          "label": "Row 2 value"
         },
         {
           "type": "text",
           "id": "item_3_label",
-          "label": "Item 3 Label"
+          "label": "Row 3 label"
         },
         {
           "type": "text",
           "id": "item_3_text",
-          "label": "Item 3 Text"
+          "label": "Row 3 value"
         },
         {
           "type": "text",
           "id": "item_4_label",
-          "label": "Item 4 Label"
+          "label": "Row 4 label"
         },
         {
           "type": "text",
           "id": "item_4_text",
-          "label": "Item 4 Text"
+          "label": "Row 4 value"
         },
         {
           "type": "text",
           "id": "item_5_label",
-          "label": "Item 5 Label"
+          "label": "Row 5 label"
         },
         {
           "type": "text",
           "id": "item_5_text",
-          "label": "Item 5 Text"
+          "label": "Row 5 value"
+        }
+      ]
+    },
+    {
+      "type": "term",
+      "name": "Single term",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "First order"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "15 pieces, mix and match"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Priyuja - Terms"
+      "name": "Priyuja - Terms",
+      "blocks": [
+        {
+          "type": "term"
+        },
+        {
+          "type": "term"
+        },
+        {
+          "type": "term"
+        }
+      ]
     }
   ]
 }

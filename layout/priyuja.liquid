@@ -1,0 +1,38 @@
+{%- comment -%}
+  Lean layout for pages built only from priyuja-* sections (home, fabric pages,
+  store pages, saree types). Loads the Priyuja stylesheet and nothing from the
+  base Impulse theme. Templates opt in with "layout": "priyuja".
+{%- endcomment -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    {%- render 'priyuja-tracking' -%}
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#F6F1E7">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 32 }}" type="image/png">
+    {%- endif -%}
+
+    {%- render 'seo-title' -%}
+    {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+    {%- render 'social-meta-tags' -%}
+
+    {%- render 'priyuja-fonts' -%}
+    {{ 'priyuja-system.css' | asset_url | stylesheet_tag }}
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="pj-body template-{{ template.name }}{% if template.suffix != blank %} template-{{ template.suffix }}{% endif %}">
+    <a class="pj-skip" href="#MainContent">Skip to content</a>
+    {%- sections 'header-group' -%}
+    <main id="MainContent" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {%- sections 'footer-group' -%}
+    {%- render 'google-schemas' -%}
+  </body>
+</html>

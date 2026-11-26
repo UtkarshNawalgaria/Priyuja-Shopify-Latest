@@ -1,47 +1,19 @@
-{%- liquid
-  assign s = section.settings
-  assign title = s.h2_line1 | append: ' ' | append: s.h2_line2 | strip
--%}
-<style>
-  #shopify-section-{{ section.id }} .pj-cta .pj-zari { margin-bottom: 40px; }
-  #shopify-section-{{ section.id }} .pj-cta__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: end; }
-  #shopify-section-{{ section.id }} .pj-cta .pj-label { color: var(--pj-on-band-2); margin-bottom: 16px; }
-  #shopify-section-{{ section.id }} .pj-cta .pj-d2 { margin-bottom: 20px; }
-  #shopify-section-{{ section.id }} .pj-cta__body { max-width: 520px; margin-bottom: 36px; font-size: 17px; line-height: 1.6; color: var(--pj-on-band-2); }
-  #shopify-section-{{ section.id }} .pj-cta dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
-  #shopify-section-{{ section.id }} .pj-cta dt { font-size: 13px; color: var(--pj-on-band-2); }
-  #shopify-section-{{ section.id }} .pj-cta dd { margin-top: 4px; font-size: 16px; color: var(--pj-on-band); font-variant-numeric: tabular-nums; }
-  @media (max-width: 900px) {
-    #shopify-section-{{ section.id }} .pj-cta__grid,
-    #shopify-section-{{ section.id }} .pj-cta dl { grid-template-columns: 1fr; gap: 24px; }
-  }
-</style>
-
-<section class="pj pj--band pj-sec--band pj-cta">
+{%- assign s = section.settings -%}
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }} pj-cta"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
   <div class="pj-wrap">
-    <div class="pj-zari"></div>
-    <div class="pj-cta__grid">
+    {%- if s.background == 'band' -%}<div class="pj-zari"></div>{%- endif -%}
+    <div class="pj-split">
       <div>
-        {%- if s.section_label != blank -%}<p class="pj-label">{{ s.section_label }}</p>{%- endif -%}
-        <h2 class="pj-d2">{{ title }}</h2>
-        {%- if s.body != blank -%}<p class="pj-cta__body">{{ s.body }}</p>{%- endif -%}
+        {%- if s.label != blank -%}<p class="pj-label">{{ s.label }}</p>{%- endif -%}
+        <h2 class="pj-d2">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="pj-lead">{{ s.text }}</p>{%- endif -%}
         <div class="pj-actions">
-          {%- if s.primary_cta_text != blank -%}
-            <a class="pj-btn pj-btn--light" href="{{ s.primary_cta_url | default: '#' }}"{% if s.primary_cta_url contains 'wa.me' %} target="_blank" rel="noopener"{% endif %}>
-              {%- if s.primary_cta_url contains 'wa.me' %}{% render 'priyuja-icon', name: 'message' %}{% endif -%}
-              {{ s.primary_cta_text }}
-            </a>
-          {%- endif -%}
-          {%- if s.secondary_cta_text != blank -%}
-            <a class="pj-btn pj-btn--ghost-light" href="{{ s.secondary_cta_url | default: '#' }}">
-              {%- if s.secondary_cta_url contains 'tel:' %}{% render 'priyuja-icon', name: 'phone' %}{% endif -%}
-              {{ s.secondary_cta_text }}
-            </a>
-          {%- endif -%}
+          {%- render 'priyuja-button', text: s.button_text, url: s.button_url -%}
+          {%- render 'priyuja-button', text: s.button_2_text, url: s.button_2_url, style: 'secondary' -%}
         </div>
       </div>
       {%- if section.blocks.size > 0 -%}
-        <dl>
+        <dl class="pj-details">
           {%- for block in section.blocks -%}
             <div {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd>{{ block.settings.value }}</dd></div>
           {%- endfor -%}
@@ -53,81 +25,129 @@
 
 {% schema %}
 {
-  "name": "Priyuja - CTA",
-  "tag": "section",
-  "class": "priyuja-section",
+  "name": "Priyuja - Closing band",
+  "tag": "div",
   "max_blocks": 4,
   "settings": [
     {
       "type": "text",
-      "id": "section_label",
-      "label": "Section Label",
-      "default": "Get Started"
+      "id": "label",
+      "label": "Label"
     },
     {
       "type": "text",
-      "id": "h2_line1",
-      "label": "Heading Line 1",
-      "default": "Ready to Stock"
-    },
-    {
-      "type": "text",
-      "id": "h2_line2",
-      "label": "Heading Line 2 (italic, gold)",
-      "default": "Beautiful Sarees?"
+      "id": "heading",
+      "label": "Heading",
+      "default": "Start with 15 pieces, in any mix of designs"
     },
     {
       "type": "textarea",
-      "id": "body",
-      "label": "Body Text",
-      "default": "Join 500+ boutique owners who trust Priyuja for authentic, wholesale sarees."
+      "id": "text",
+      "label": "Text"
     },
     {
       "type": "text",
-      "id": "primary_cta_text",
-      "label": "Primary CTA Text",
+      "id": "button_text",
+      "label": "Primary button",
       "default": "Start on WhatsApp"
     },
     {
       "type": "url",
-      "id": "primary_cta_url",
-      "label": "Primary CTA URL"
+      "id": "button_url",
+      "label": "Primary link"
     },
     {
       "type": "text",
-      "id": "secondary_cta_text",
-      "label": "Secondary CTA Text",
-      "default": "Call Us Now"
+      "id": "button_2_text",
+      "label": "Secondary button"
     },
     {
       "type": "url",
-      "id": "secondary_cta_url",
-      "label": "Secondary CTA URL"
+      "id": "button_2_url",
+      "label": "Secondary link"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "band"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "spacious"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
     }
   ],
   "blocks": [
     {
-      "type": "contact_detail",
-      "name": "Contact Detail",
+      "type": "detail",
+      "name": "Contact detail",
       "settings": [
         {
           "type": "text",
           "id": "label",
           "label": "Label",
-          "default": "Contact"
+          "default": "WhatsApp and phone"
         },
         {
           "type": "text",
           "id": "value",
           "label": "Value",
-          "default": "Contact value"
+          "default": "+91 91120 44277"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Priyuja - CTA"
+      "name": "Priyuja - Closing band"
     }
   ]
 }

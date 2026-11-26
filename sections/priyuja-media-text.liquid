@@ -1,0 +1,275 @@
+{%- liquid
+  assign s = section.settings
+  assign fabric = page.metafields.custom.fabric.value
+  assign fabric_name = fabric.name | default: page.title
+  assign heading = s.heading | replace: '[fabric]', fabric_name
+  assign image = s.image
+  assign body = s.body
+  assign show = true
+  case s.source
+    when 'fabric_about'
+      if fabric == blank
+        assign show = false
+      else
+        assign heading = fabric.about_heading | default: heading
+        assign image = fabric.about_image | default: s.image
+        assign body = fabric.about_body | metafield_tag
+      endif
+    when 'fabric_store_note'
+      capture body
+        render 'priyuja-fabric-store-note'
+      endcapture
+      assign body = body | strip
+      if body == blank
+        assign show = false
+      endif
+  endcase
+-%}
+{%- if show -%}
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }} pj-mt"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="pj-wrap pj-split{% if s.image_side == 'right' %} pj-split--image-right{% endif %} pj-align--{{ s.align }}">
+    <figure>
+      {%- render 'priyuja-media', image: image, ratio: s.image_ratio, alt: heading -%}
+      {%- if s.caption_figure != blank or s.caption != blank -%}
+        <figcaption class="pj-figcap pj-meta">
+          {%- if s.caption_figure != blank %}<strong>{{ s.caption_figure }}</strong>{% endif %} {{ s.caption -}}
+        </figcaption>
+      {%- endif -%}
+    </figure>
+    <div>
+      {%- if s.label != blank -%}<p class="pj-label">{{ s.label }}</p>{%- endif -%}
+      {%- if heading != blank -%}<h2 class="pj-d2">{{ heading }}</h2>{%- endif -%}
+      {%- if body != blank -%}<div class="pj-rte">{{ body }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="pj-cols pj-list pj-points">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <h3 class="pj-h4">{{ block.settings.title }}</h3>
+              {%- if block.settings.text != blank -%}<p class="pj-small">{{ block.settings.text }}</p>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.link_text != blank -%}
+        <p class="pj-mt__more"><a class="pj-lnk" href="{{ s.link_url | default: '#' }}">{{ s.link_text }}{% render 'priyuja-icon', name: 'arrow-right' %}</a></p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Priyuja - Media and text",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Text",
+      "options": [
+        {
+          "value": "section",
+          "label": "From this section"
+        },
+        {
+          "value": "fabric_about",
+          "label": "Fabric: about the weave"
+        },
+        {
+          "value": "fabric_store_note",
+          "label": "Fabric: note about the Varanasi store"
+        }
+      ],
+      "default": "section"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Shape",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait 4:5"
+        },
+        {
+          "value": "tall",
+          "label": "Tall 5:6"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape 3:2"
+        },
+        {
+          "value": "wide",
+          "label": "Wide 16:9"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "Image side",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Vertical alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "start",
+          "label": "Top"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "caption_figure",
+      "label": "Caption figure",
+      "info": "For example 20+"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "",
+      "info": "Use [fabric] to insert the fabric name on fabric pages."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "ground"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Direct sourcing"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Priyuja - Media and text"
+    }
+  ]
+}
+{% endschema %}

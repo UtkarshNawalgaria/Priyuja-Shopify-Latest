@@ -1,0 +1,30 @@
+{%- if section.settings.text != blank -%}
+  <div class="pj pj-announce"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+    <div class="pj-wrap"><p>{{ section.settings.text }}</p></div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Priyuja - Announcement",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "Wholesale only · <strong>Now open in Varanasi</strong> · GST invoice"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Priyuja - Announcement"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,219 @@
+{%- liquid
+  assign s = section.settings
+  assign swatches = section.blocks | where: 'type', 'swatch'
+  assign steps = section.blocks | where: 'type', 'step'
+-%}
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="pj-wrap">
+    <div class="pj-shade">
+      <div class="pj-shade__top">
+        <div>
+          {%- if s.label != blank -%}<p class="pj-label">{{ s.label }}</p>{%- endif -%}
+          <h2 class="pj-d2">{{ s.heading }}</h2>
+          {%- if s.intro != blank -%}<p class="pj-body">{{ s.intro }}</p>{%- endif -%}
+          {%- if s.note != blank -%}<p class="pj-meta pj-mt-12">{{ s.note }}</p>{%- endif -%}
+        </div>
+        <div class="pj-shade__fig">
+          {%- if s.image != blank -%}{%- render 'priyuja-media', image: s.image, alt: s.image_caption, sizes: '176px' -%}{%- endif -%}
+          <div>
+            {%- if s.image_caption != blank -%}<p class="pj-small pj-mb-12">{{ s.image_caption }}</p>{%- endif -%}
+            {%- if s.link_text != blank -%}<a class="pj-lnk" href="{{ s.link_url | default: '#' }}"{% if s.link_url contains 'wa.me' %} target="_blank" rel="noopener"{% endif %}>{{ s.link_text }}{% render 'priyuja-icon', name: 'arrow-right' %}</a>{%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      {%- if swatches.size > 0 -%}
+        <div class="pj-tassels" role="img" aria-label="{{ swatches.size }} numbered silk thread shades">
+          {%- for block in swatches -%}
+            <div class="pj-tassel" style="--pj-swatch: {{ block.settings.color }};" {{ block.shopify_attributes }}>
+              <span class="pj-tab">{{ block.settings.number }}</span>
+              <span class="pj-tassel__tie"></span>
+              <span class="pj-tassel__strands"></span>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if steps.size > 0 -%}
+        <div class="pj-shade__steps">
+          <ol class="pj-steps" style="--pj-cols: {{ steps.size | at_most: 5 }};">
+            {%- for block in steps -%}
+              <li {{ block.shopify_attributes }}>
+                <span class="pj-tab">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                <h3 class="pj-h4">{{ block.settings.title }}</h3>
+                {%- if block.settings.text != blank -%}<p class="pj-small">{{ block.settings.text }}</p>{%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Priyuja - Shade card",
+  "tag": "div",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Custom colour"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your colour, woven to order"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small note",
+      "info": "For example minimum per shade and lead time"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Shade card photo"
+    },
+    {
+      "type": "text",
+      "id": "image_caption",
+      "label": "Photo caption",
+      "default": "Our silk shade card"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Ask for a shade"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "ground"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "swatch",
+      "name": "Shade",
+      "settings": [
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Colour",
+          "default": "#94172A"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Shade number",
+          "default": "27"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Pick your shade"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Priyuja - Shade card",
+      "blocks": [
+        {
+          "type": "swatch"
+        },
+        {
+          "type": "swatch"
+        },
+        {
+          "type": "swatch"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

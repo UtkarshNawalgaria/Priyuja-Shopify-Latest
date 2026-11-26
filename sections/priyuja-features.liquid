@@ -1,0 +1,255 @@
+{%- liquid
+  assign s = section.settings
+  assign fabric = page.metafields.custom.fabric.value
+  assign fabric_name = fabric.name | default: page.title
+  assign heading = s.heading | replace: '[fabric]', fabric_name
+  if s.source == 'fabric_types'
+    assign items = fabric.types.value
+  else
+    assign items = section.blocks
+  endif
+  assign cols = s.columns | plus: 0
+-%}
+{%- if items.size > 0 -%}
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="pj-wrap{% if s.layout == 'aside' %} pj-split pj-split--4-8{% endif %}">
+    {%- if s.layout == 'aside' -%}
+      <div>
+        {%- if s.label != blank -%}<p class="pj-label pj-mb-16">{{ s.label }}</p>{%- endif -%}
+        <h2 class="pj-d2">{{ heading }}</h2>
+        {%- if s.intro != blank -%}<p class="pj-body pj-mt-20">{{ s.intro }}</p>{%- endif -%}
+      </div>
+    {%- else -%}
+      {%- render 'priyuja-section-head', label: s.label, heading: heading, intro: s.intro -%}
+    {%- endif -%}
+    <ul class="pj-cols pj-list" style="--pj-cols: {{ cols }};">
+      {%- for item in items -%}
+        {%- liquid
+          if s.source == 'fabric_types'
+            assign title = item.title
+            assign text = item.description
+            assign img = item.image
+          else
+            assign title = item.settings.title
+            assign text = item.settings.text
+            assign img = item.settings.image
+          endif
+        -%}
+        <li{% if s.source != 'fabric_types' %} {{ item.shopify_attributes }}{% endif %}>
+          {%- if img != blank -%}{%- render 'priyuja-media', image: img, ratio: 'landscape', alt: title, sizes: '(min-width: 900px) 30vw, 100vw' -%}{%- endif -%}
+          {%- if s.numbered -%}<span class="pj-tab">{{ s.number_prefix }}{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{%- endif -%}
+          <h3 class="{% if s.title_style == 'serif' %}pj-d3{% else %}pj-h4{% endif %}">{{ title }}</h3>
+          {%- if text != blank -%}<p class="pj-small">{{ text }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Priyuja - Features",
+  "tag": "div",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Content",
+      "options": [
+        {
+          "value": "blocks",
+          "label": "From blocks"
+        },
+        {
+          "value": "fabric_types",
+          "label": "From the page's fabric (types)"
+        }
+      ],
+      "default": "blocks"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "Heading above"
+        },
+        {
+          "value": "aside",
+          "label": "Heading beside"
+        }
+      ],
+      "default": "stacked"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "",
+      "info": "Use [fabric] to insert the fabric name on fabric pages."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "title_style",
+      "label": "Item title",
+      "options": [
+        {
+          "value": "sans",
+          "label": "Small"
+        },
+        {
+          "value": "serif",
+          "label": "Large serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "type": "checkbox",
+      "id": "numbered",
+      "label": "Number the items with shade tabs",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "number_prefix",
+      "label": "Number prefix",
+      "info": "For example 'Katan · '"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "ground"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "No fixed sets"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Priyuja - Features",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

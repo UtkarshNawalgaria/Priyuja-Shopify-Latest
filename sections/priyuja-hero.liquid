@@ -1,58 +1,38 @@
 {%- liquid
   assign s = section.settings
-  assign title = s.h1_line1 | append: ' ' | append: s.h1_line2 | append: ' ' | append: s.h1_line3 | strip
+  assign label = s.label
+  assign heading = s.heading
+  assign text = s.text
+  assign image = s.image
+  if s.source == 'fabric'
+    assign fabric = page.metafields.custom.fabric.value
+    if fabric != blank
+      if fabric.eyebrow != blank
+        assign label = fabric.eyebrow | append: ' · Wholesale'
+      endif
+      assign heading = fabric.name | default: page.title
+      assign text = fabric.hero_tagline | default: s.text
+      assign image = fabric.hero_image | default: s.image
+    endif
+  endif
 -%}
-<style>
-  #shopify-section-{{ section.id }} .pj-hero { padding: 56px 0 88px; }
-  #shopify-section-{{ section.id }} .pj-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; }
-  #shopify-section-{{ section.id }} .pj-hero__eyebrow { margin-bottom: 24px; color: var(--pj-ink-3); }
-  #shopify-section-{{ section.id }} .pj-hero .pj-d1 { margin-bottom: 24px; }
-  #shopify-section-{{ section.id }} .pj-hero .pj-lead { max-width: 460px; margin-bottom: 40px; }
-  #shopify-section-{{ section.id }} .pj-hero__fig img,
-  #shopify-section-{{ section.id }} .pj-hero__fig svg { width: 100%; height: 760px; object-fit: cover; object-position: 50% 30%; border-radius: 12px; background: var(--pj-raised); }
-  #shopify-section-{{ section.id }} .pj-hero__fig figcaption { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
-  @media (max-width: 1100px) {
-    #shopify-section-{{ section.id }} .pj-hero__grid { gap: 48px; }
-    #shopify-section-{{ section.id }} .pj-hero__fig img,
-    #shopify-section-{{ section.id }} .pj-hero__fig svg { height: 600px; }
-  }
-  @media (max-width: 900px) {
-    #shopify-section-{{ section.id }} .pj-hero { padding: 32px 0 48px; }
-    #shopify-section-{{ section.id }} .pj-hero__grid { grid-template-columns: 1fr; gap: 32px; }
-    #shopify-section-{{ section.id }} .pj-hero__fig img,
-    #shopify-section-{{ section.id }} .pj-hero__fig svg { height: 440px; }
-  }
-</style>
-
-<section class="pj pj-hero">
-  <div class="pj-wrap pj-hero__grid">
+<section class="pj pj-sec pj-sec--{{ s.background }} pj-pad--{{ s.padding }} pj-hero"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="pj-wrap pj-split{% if s.image_side == 'left' %} pj-split--image-right{% endif %}">
     <div>
-      {%- if s.eyebrow != blank -%}<p class="pj-label pj-hero__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-      <h1 class="pj-d1">{{ title }}</h1>
-      {%- if s.description != blank -%}<p class="pj-lead">{{ s.description }}</p>{%- endif -%}
+      {%- if label != blank -%}<p class="pj-label pj-hero__label">{{ label }}</p>{%- endif -%}
+      <h1 class="pj-d1">{{ heading | default: page.title }}</h1>
+      {%- if text != blank -%}<p class="pj-lead">{{ text }}</p>{%- endif -%}
       <div class="pj-actions">
-        {%- if s.primary_cta_text != blank -%}
-          <a class="pj-btn pj-btn--primary" href="{{ s.primary_cta_url | default: '#' }}"{% if s.primary_cta_url contains 'wa.me' %} target="_blank" rel="noopener"{% endif %}>
-            {%- if s.primary_cta_url contains 'wa.me' %}{% render 'priyuja-icon', name: 'message' %}{% endif -%}
-            {{ s.primary_cta_text }}
-          </a>
-        {%- endif -%}
-        {%- if s.secondary_cta_text != blank -%}
-          <a class="pj-btn pj-btn--secondary" href="{{ s.secondary_cta_url | default: '#' }}">{{ s.secondary_cta_text }}</a>
-        {%- endif -%}
+        {%- render 'priyuja-button', text: s.button_text, url: s.button_url -%}
+        {%- render 'priyuja-button', text: s.button_2_text, url: s.button_2_url, style: 'secondary' -%}
       </div>
     </div>
-
-    <figure class="pj-hero__fig">
-      {%- if s.hero_image != blank -%}
-        {{ s.hero_image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: s.hero_image.alt | default: title }}
-      {%- else -%}
-        {{ 'lifestyle-1' | placeholder_svg_tag }}
-      {%- endif -%}
-      {%- if s.image_tag_origin != blank or s.image_tag_name != blank -%}
-        <figcaption>
-          {%- if s.image_tag_origin != blank %}<span class="pj-tab">{{ s.image_tag_origin }}</span>{% endif -%}
-          {%- if s.image_tag_name != blank %}<span class="pj-meta">{{ s.image_tag_name }}</span>{% endif -%}
+    <figure>
+      {%- render 'priyuja-media', image: image, ratio: s.image_ratio, eager: true, sizes: '(min-width: 900px) 55vw, 100vw', alt: heading, position: s.image_position -%}
+      {%- if s.caption_tab != blank or s.caption != blank -%}
+        <figcaption class="pj-figcap">
+          {%- if s.caption_tab != blank %}<span class="pj-tab">{{ s.caption_tab }}</span>{% endif -%}
+          {%- if s.caption != blank %}<span class="pj-meta">{{ s.caption }}</span>{% endif -%}
         </figcaption>
       {%- endif -%}
     </figure>
@@ -62,135 +42,214 @@
 {% schema %}
 {
   "name": "Priyuja - Hero",
-  "tag": "section",
-  "class": "priyuja-section",
+  "tag": "div",
   "settings": [
     {
-      "type": "header",
-      "content": "Hero content"
+      "type": "select",
+      "id": "source",
+      "label": "Content",
+      "options": [
+        {
+          "value": "section",
+          "label": "From this section"
+        },
+        {
+          "value": "fabric",
+          "label": "From the page's fabric"
+        }
+      ],
+      "default": "section",
+      "info": "Fabric pages fill label, heading, text and image from the fabric entry."
     },
     {
       "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow Text",
-      "default": "Wholesale Sarees — Direct from Varanasi & Mumbai"
+      "id": "label",
+      "label": "Label",
+      "default": "Wholesale Banarasi sarees from Varanasi and Mumbai"
     },
     {
       "type": "text",
-      "id": "h1_line1",
-      "label": "Heading Line 1",
-      "default": "Curated Sarees for",
-      "info": "The three lines join into one heading."
-    },
-    {
-      "type": "text",
-      "id": "h1_line2",
-      "label": "Heading Line 2 (italic)",
-      "default": "Discerning Boutiques"
-    },
-    {
-      "type": "text",
-      "id": "h1_line3",
-      "label": "Heading Line 3",
-      "default": "Across India"
+      "id": "heading",
+      "label": "Heading",
+      "default": "Banarasi sarees for your boutique, straight from Varanasi"
     },
     {
       "type": "textarea",
-      "id": "description",
-      "label": "Description",
-      "default": "Three generations of textile expertise, now serving boutique owners with handpicked wholesale sarees. Browse via video call, order with confidence, receive within 24 hours."
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
     },
     {
       "type": "text",
-      "id": "primary_cta_text",
-      "label": "Primary CTA Text",
+      "id": "button_text",
+      "label": "Primary button",
       "default": "Start on WhatsApp"
     },
     {
       "type": "url",
-      "id": "primary_cta_url",
-      "label": "Primary CTA URL"
+      "id": "button_url",
+      "label": "Primary link"
     },
     {
       "type": "text",
-      "id": "secondary_cta_text",
-      "label": "Secondary CTA Text",
-      "default": "See How It Works"
+      "id": "button_2_text",
+      "label": "Secondary button"
     },
     {
       "type": "url",
-      "id": "secondary_cta_url",
-      "label": "Secondary CTA URL"
+      "id": "button_2_url",
+      "label": "Secondary link"
     },
     {
       "type": "header",
-      "content": "Hero image"
+      "content": "Image"
     },
     {
       "type": "image_picker",
-      "id": "hero_image",
-      "label": "Hero Image"
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Shape",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait 4:5"
+        },
+        {
+          "value": "tall",
+          "label": "Tall 5:6"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape 3:2"
+        },
+        {
+          "value": "wide",
+          "label": "Wide 16:9"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Focus",
+      "options": [
+        {
+          "value": "50% 15%",
+          "label": "Top"
+        },
+        {
+          "value": "50% 30%",
+          "label": "Upper"
+        },
+        {
+          "value": "50% 50%",
+          "label": "Centre"
+        },
+        {
+          "value": "50% 80%",
+          "label": "Bottom"
+        }
+      ],
+      "default": "50% 30%"
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "Image side",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "right"
     },
     {
       "type": "text",
-      "id": "image_tag_origin",
-      "label": "Image caption tab",
-      "default": "Handpicked from"
+      "id": "caption_tab",
+      "label": "Caption tab",
+      "info": "Short tag, for example Handpicked"
     },
     {
       "type": "text",
-      "id": "image_tag_name",
-      "label": "Image caption",
-      "default": "Varanasi & Mumbai"
+      "id": "caption",
+      "label": "Caption"
     },
     {
       "type": "header",
-      "content": "Stats"
+      "content": "Section style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ground",
+          "label": "Cream"
+        },
+        {
+          "value": "raised",
+          "label": "Raised cream with hairlines"
+        },
+        {
+          "value": "paper",
+          "label": "White"
+        },
+        {
+          "value": "band",
+          "label": "Maroon band"
+        }
+      ],
+      "default": "ground"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "normal"
     },
     {
       "type": "text",
-      "id": "stat_1_number",
-      "label": "Stat 1 Number",
-      "default": "20+",
-      "info": "Not shown in the current design. The figures now live in the Trust Bar section."
-    },
-    {
-      "type": "text",
-      "id": "stat_1_label",
-      "label": "Stat 1 Label",
-      "default": "Years of Legacy",
-      "info": "Not shown in the current design."
-    },
-    {
-      "type": "text",
-      "id": "stat_2_number",
-      "label": "Stat 2 Number",
-      "default": "500+",
-      "info": "Not shown in the current design. The figures now live in the Trust Bar section."
-    },
-    {
-      "type": "text",
-      "id": "stat_2_label",
-      "label": "Stat 2 Label",
-      "default": "Boutiques Served",
-      "info": "Not shown in the current design."
-    },
-    {
-      "type": "text",
-      "id": "stat_3_number",
-      "label": "Stat 3 Number",
-      "default": "24hr",
-      "info": "Not shown in the current design. The figures now live in the Trust Bar section."
-    },
-    {
-      "type": "text",
-      "id": "stat_3_label",
-      "label": "Stat 3 Label",
-      "default": "Dispatch Promise",
-      "info": "Not shown in the current design."
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Optional id for in-page links, for example how-it-works"
     }
   ],
-  "blocks": [],
   "presets": [
     {
       "name": "Priyuja - Hero"

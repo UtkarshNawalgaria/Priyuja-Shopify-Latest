@@ -1,0 +1,23 @@
+{%- comment -%}
+  Brand button. Picks its icon from the link: WhatsApp, phone or video call.
+  Params: text, url, style ('primary' or 'secondary'), size ('sm' or blank), icon (optional override)
+{%- endcomment -%}
+{%- if text != blank -%}
+  {%- liquid
+    assign url = url | default: '#'
+    assign style = style | default: 'primary'
+    assign external = false
+    if url contains 'wa.me' or url contains 'whatsapp.com'
+      assign external = true
+      assign icon = icon | default: 'message'
+    elsif url contains 'tel:'
+      assign icon = icon | default: 'phone'
+    elsif url contains 'http'
+      assign external = true
+    endif
+  -%}
+  <a class="pj-btn pj-btn--{{ style }}{% if size != blank %} pj-btn--{{ size }}{% endif %}" href="{{ url }}"{% if external %} target="_blank" rel="noopener"{% endif %}>
+    {%- if icon != blank %}{% render 'priyuja-icon', name: icon %}{% endif -%}
+    {{- text -}}
+  </a>
+{%- endif -%}
