@@ -1,0 +1,593 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "priyuja",
+  "sections": {
+    "announcement": {
+      "type": "priyuja-announcement",
+      "settings": {
+        "text": "<strong>Now in Kalbadevi, Mumbai</strong> · Wholesale for boutiques and saree shops · Straight from our Varanasi looms · GST invoice"
+      }
+    },
+    "hero": {
+      "type": "priyuja-hero",
+      "settings": {
+        "label": "Priyuja, Old Hanuman Lane, Kalbadevi",
+        "heading": "Wholesale Banarasi saree manufacturer and supplier in Mumbai",
+        "text": "Our Mumbai counter is in Kalbadevi, the saree market Mumbai’s boutiques already walk through. Every saree comes from our own Varanasi looms, at wholesale prices for boutique and saree-shop owners.",
+        "button_text": "Enquire on WhatsApp",
+        "button_url": "https://wa.me/919112044277",
+        "button_2_text": "Call +91 91120 44277",
+        "button_2_url": "tel:+919112044277",
+        "image_ratio": "portrait",
+        "image_position": "50% 15%",
+        "caption": "The Kalbadevi door, 201 Mohan Niwas",
+        "background": "ground",
+        "padding": "normal"
+      }
+    },
+    "visit": {
+      "type": "priyuja-facts",
+      "settings": {
+        "style": "strip",
+        "label_position": "top",
+        "background": "raised",
+        "padding": "none"
+      },
+      "blocks": {
+        "visit-1": {
+          "type": "fact",
+          "settings": {
+            "label": "Address",
+            "value": "201, 2nd Floor, Mohan Niwas, 26/28, Old Hanuman Lane, Kalbadevi, Mumbai, Maharashtra 400002"
+          }
+        },
+        "visit-2": {
+          "type": "fact",
+          "settings": {
+            "label": "Open",
+            "value": "Mon–Sat, 10 am – 8 pm"
+          }
+        },
+        "visit-3": {
+          "type": "fact",
+          "settings": {
+            "label": "Phone and WhatsApp",
+            "value": "+91 91120 44277"
+          }
+        },
+        "visit-4": {
+          "type": "fact",
+          "settings": {
+            "label": "GSTIN",
+            "value": "27AADCO1764H1ZE"
+          }
+        }
+      },
+      "block_order": [
+        "visit-1",
+        "visit-2",
+        "visit-3",
+        "visit-4"
+      ]
+    },
+    "who": {
+      "type": "priyuja-rich-text",
+      "settings": {
+        "layout": "aside",
+        "label": "Who we serve",
+        "heading": "Wholesale sarees for Mumbai and pan-India boutiques",
+        "intro": "Priyuja is a wholesale Banarasi saree manufacturer in Mumbai, selling to people who stock sarees: boutique owners, saree shops and exhibition sellers.",
+        "body": "<p>We source direct from the looms of Varanasi and sell from our Kalbadevi counter, so you see and touch the stock before you buy. If you can’t come in, we show you the same collection on a video call and dispatch anywhere in India within 24 hours, with strong service to boutiques across South India.</p><p>We sell only to boutique owners and retailers, not to resellers.</p><p>Walk-in buyers from Mumbai, Thane, Navi Mumbai and Pune. Everyone else by video call and courier.</p>",
+        "background": "ground",
+        "padding": "normal"
+      }
+    },
+    "counter": {
+      "type": "priyuja-media-text",
+      "settings": {
+        "image_ratio": "tall",
+        "image_side": "left",
+        "align": "center",
+        "label": "At the Kalbadevi counter",
+        "heading": "Touch the stock before you buy it",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "counter-1": {
+          "type": "point",
+          "settings": {
+            "title": "Straight from our Varanasi looms",
+            "text": "The sarees on these shelves come from our own weaving house, not from a middleman."
+          }
+        },
+        "counter-2": {
+          "type": "point",
+          "settings": {
+            "title": "No fixed sets",
+            "text": "Mix and match any design, fabric and price point. First order is 15 pieces."
+          }
+        },
+        "counter-3": {
+          "type": "point",
+          "settings": {
+            "title": "Reorder a single piece",
+            "text": "After your first order there’s no minimum, so you can restock bestsellers one at a time."
+          }
+        },
+        "counter-4": {
+          "type": "point",
+          "settings": {
+            "title": "GST invoice on every order",
+            "text": "Billed by The Nawalgaria Collective Pvt Ltd, GSTIN 27AADCO1764H1ZE."
+          }
+        },
+        "counter-5": {
+          "type": "point",
+          "settings": {
+            "title": "Carry it or ship it",
+            "text": "Take your order from the counter, or we dispatch within 24 hours of payment."
+          }
+        },
+        "counter-6": {
+          "type": "point",
+          "settings": {
+            "title": "Video call if you can’t come",
+            "text": "Out-of-town buyers see the same collection live from their own shop."
+          }
+        }
+      },
+      "block_order": [
+        "counter-1",
+        "counter-2",
+        "counter-3",
+        "counter-4",
+        "counter-5",
+        "counter-6"
+      ]
+    },
+    "family": {
+      "type": "priyuja-rich-text",
+      "settings": {
+        "layout": "aside",
+        "label": "The family behind Priyuja",
+        "heading": "Two generations, one standard",
+        "body": "<p>Priyuja was founded by Sharad Nawalgaria, who has spent nearly 30 years in the textile and saree trade. His daughter, Anvi Nawalgaria, is carrying the business into its next generation, working directly with the weavers in Varanasi and with the boutiques we supply.</p>",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "family-1": {
+          "type": "column",
+          "settings": {
+            "title": "Sharad Nawalgaria",
+            "body": "<p>Founder, nearly 30 years in the saree and textile trade</p>"
+          }
+        },
+        "family-2": {
+          "type": "column",
+          "settings": {
+            "title": "Anvi Nawalgaria",
+            "body": "<p>Next generation, works with the weavers and boutiques</p>"
+          }
+        }
+      },
+      "block_order": [
+        "family-1",
+        "family-2"
+      ]
+    },
+    "fabrics": {
+      "type": "priyuja-cards",
+      "settings": {
+        "layout": "list",
+        "columns": "3",
+        "numbered": true,
+        "label": "Our collections",
+        "heading": "Every Banarasi weave, at the counter or on video",
+        "intro": "Open any weave for how it’s made, styling and care, and wholesale terms.",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "fabrics-1": {
+          "type": "card",
+          "settings": {
+            "title": "Katan Banarasi silk saree",
+            "url": "/pages/katan-banarasi-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-2": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi organza saree",
+            "url": "/pages/banarasi-organza-saree-wholesaler"
+          }
+        },
+        "fabrics-3": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi georgette saree",
+            "url": "/pages/banarasi-georgette-saree-wholesaler"
+          }
+        },
+        "fabrics-4": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi tissue saree",
+            "url": "/pages/banarasi-tissue-saree-wholesaler"
+          }
+        },
+        "fabrics-5": {
+          "type": "card",
+          "settings": {
+            "title": "Chiniya silk saree",
+            "url": "/pages/banarasi-chiniya-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-6": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi chanderi silk saree",
+            "url": "/pages/banarasi-chanderi-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-7": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi crepe silk saree",
+            "url": "/pages/banarasi-crepe-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-8": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi chiffon saree",
+            "url": "/pages/banarasi-chiffon-saree-wholesaler"
+          }
+        },
+        "fabrics-9": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi tussar silk saree",
+            "url": "/pages/banarasi-tussar-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-10": {
+          "type": "card",
+          "settings": {
+            "title": "Banarasi cotton-silk saree",
+            "url": "/pages/banarasi-cotton-silk-saree-wholesaler"
+          }
+        },
+        "fabrics-11": {
+          "type": "card",
+          "settings": {
+            "title": "Satin Banarasi saree",
+            "url": "/pages/satin-banarasi-saree-wholesaler"
+          }
+        },
+        "fabrics-12": {
+          "type": "card",
+          "settings": {
+            "title": "Linen Banarasi saree",
+            "url": "/pages/linen-banarasi-saree-wholesaler"
+          }
+        }
+      },
+      "block_order": [
+        "fabrics-1",
+        "fabrics-2",
+        "fabrics-3",
+        "fabrics-4",
+        "fabrics-5",
+        "fabrics-6",
+        "fabrics-7",
+        "fabrics-8",
+        "fabrics-9",
+        "fabrics-10",
+        "fabrics-11",
+        "fabrics-12"
+      ]
+    },
+    "terms": {
+      "type": "priyuja-terms",
+      "settings": {
+        "label": "Wholesale terms",
+        "heading": "Wholesale terms and minimum order",
+        "note": "<p>Prices exclude GST (5% on sarees). Orders above 50 pieces get special pricing, so ask on WhatsApp for a quote.</p>",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "terms-1": {
+          "type": "term",
+          "settings": {
+            "label": "First order",
+            "value": "15 pieces, mix and match"
+          }
+        },
+        "terms-2": {
+          "type": "term",
+          "settings": {
+            "label": "Repeat orders",
+            "value": "No minimum, even one piece"
+          }
+        },
+        "terms-3": {
+          "type": "term",
+          "settings": {
+            "label": "Price",
+            "value": "From ₹1,000 a saree"
+          }
+        },
+        "terms-4": {
+          "type": "term",
+          "settings": {
+            "label": "Payment",
+            "value": "100% advance, no COD"
+          }
+        },
+        "terms-5": {
+          "type": "term",
+          "settings": {
+            "label": "Invoice",
+            "value": "GST invoice with every order"
+          }
+        },
+        "terms-6": {
+          "type": "term",
+          "settings": {
+            "label": "Dispatch",
+            "value": "Within 24 hours, pan-India"
+          }
+        }
+      },
+      "block_order": [
+        "terms-1",
+        "terms-2",
+        "terms-3",
+        "terms-4",
+        "terms-5",
+        "terms-6"
+      ]
+    },
+    "how-it-works": {
+      "type": "priyuja-steps",
+      "settings": {
+        "label": "How ordering works",
+        "heading": "At Kalbadevi or from your shop",
+        "intro": "Visit the counter or buy remotely. Either way, it’s four steps.",
+        "background": "ground",
+        "padding": "normal",
+        "anchor": "how-it-works"
+      },
+      "blocks": {
+        "how-it-works-1": {
+          "type": "step",
+          "settings": {
+            "title": "Message us on WhatsApp",
+            "text": "Tell us about your boutique and the styles you’re looking for.",
+            "detail": "Reply within 30 minutes in business hours"
+          }
+        },
+        "how-it-works-2": {
+          "type": "step",
+          "settings": {
+            "title": "Visit or video call",
+            "text": "Come to the Kalbadevi counter, or see the full collection live from anywhere.",
+            "detail": "No travel needed"
+          }
+        },
+        "how-it-works-3": {
+          "type": "step",
+          "settings": {
+            "title": "Confirm and pay",
+            "text": "First order is 15 pieces, in any mix of designs.",
+            "detail": "Advance payment, no COD"
+          }
+        },
+        "how-it-works-4": {
+          "type": "step",
+          "settings": {
+            "title": "Carry home or ship",
+            "text": "Take it from the counter, or we dispatch within 24 hours of payment.",
+            "detail": "Tracked, pan-India"
+          }
+        }
+      },
+      "block_order": [
+        "how-it-works-1",
+        "how-it-works-2",
+        "how-it-works-3",
+        "how-it-works-4"
+      ]
+    },
+    "visit-store": {
+      "type": "priyuja-stores",
+      "settings": {
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "visit-store-1": {
+          "type": "store",
+          "settings": {
+            "label": "Visit our Mumbai store",
+            "name": "Priyuja, Kalbadevi",
+            "address": "201, 2nd Floor, Mohan Niwas, 26/28, Old Hanuman Lane, Kalbadevi, Mumbai, Maharashtra 400002",
+            "hours": "Mon–Sat, 10 am – 8 pm",
+            "phone": "+91 91120 44277",
+            "gstin": "27AADCO1764H1ZE",
+            "map_embed_url": "https://www.google.com/maps?q=Mohan%20Niwas%2C%20Old%20Hanuman%20Lane%2C%20Kalbadevi%2C%20Mumbai%20400002&output=embed",
+            "include_schema": true,
+            "schema_name": "Priyuja, Kalbadevi: wholesale Banarasi sarees, Mumbai",
+            "schema_description": "Wholesale Banarasi saree counter in Kalbadevi, Mumbai, selling sarees from our own Varanasi looms to boutiques and saree shops.",
+            "street_address": "201, 2nd Floor, Mohan Niwas, 26/28, Old Hanuman Lane, Kalbadevi",
+            "locality": "Mumbai",
+            "region": "Maharashtra",
+            "postal_code": "400002",
+            "legal_name": "The Nawalgaria Collective Pvt Ltd"
+          }
+        },
+        "visit-store-2": {
+          "type": "panel",
+          "settings": {
+            "label": "Outside Mumbai?",
+            "heading": "Book a video-call buying session",
+            "text": "See the full collection live from your shop, choose your pieces and confirm. We dispatch pan-India within 24 hours.",
+            "meta": "Slots Mon–Sat, 10 am – 8 pm",
+            "button_text": "Book a video call",
+            "button_url": "https://wa.me/919112044277",
+            "button_icon": "video"
+          }
+        }
+      },
+      "block_order": [
+        "visit-store-1",
+        "visit-store-2"
+      ]
+    },
+    "faq": {
+      "type": "priyuja-faq",
+      "settings": {
+        "label": "Questions",
+        "heading": "Buying wholesale in Mumbai",
+        "background": "ground",
+        "padding": "normal"
+      },
+      "blocks": {
+        "faq-1": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I buy wholesale Banarasi sarees in Mumbai?",
+            "answer": "<p>At our Kalbadevi counter: 201, 2nd Floor, Mohan Niwas, 26/28, Old Hanuman Lane, Mumbai 400002. Every saree comes from our Varanasi looms and is sold wholesale to boutiques and saree shops, from 15 pieces.</p>"
+          }
+        },
+        "faq-2": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the minimum order for wholesale sarees from Priyuja Mumbai?",
+            "answer": "<p>Your first order is 15 pieces, in any mix of designs, fabrics and price points. After that there’s no minimum, so you can reorder a single piece.</p>"
+          }
+        },
+        "faq-3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you supply sarees to boutiques outside Mumbai?",
+            "answer": "<p>Yes. We show the collection on a video call and dispatch anywhere in India within 24 hours of payment, with tracking and a GST invoice.</p>"
+          }
+        },
+        "faq-4": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the wholesale price per saree?",
+            "answer": "<p>Wholesale prices start from ₹1,000 a saree, excluding GST (5% on sarees). Orders above 50 pieces get special pricing, so ask on WhatsApp for a quote.</p>"
+          }
+        },
+        "faq-5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I see the collection without visiting the Mumbai store?",
+            "answer": "<p>Yes. Book a video-call buying session on WhatsApp and we’ll show you the full collection live from your shop, Monday to Saturday, 10 am to 8 pm.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq-1",
+        "faq-2",
+        "faq-3",
+        "faq-4",
+        "faq-5"
+      ]
+    },
+    "varanasi": {
+      "type": "priyuja-media-text",
+      "settings": {
+        "image": "shopify://shop_images/best_banarasi_saree_shop_in_varanasi.jpg",
+        "image_ratio": "landscape",
+        "image_side": "left",
+        "align": "center",
+        "label": "In Varanasi",
+        "heading": "Buying at the source? Visit our Luxa Road store",
+        "body": "<p>Priyuja Banaras is our weaving house and shop opposite PDR Mall, Ramapura. Retail and wholesale, Monday to Saturday, 10 am to 8 pm.</p>",
+        "link_text": "Visit the Varanasi store",
+        "link_url": "/pages/best-banarasi-saree-shop-in-varanasi",
+        "background": "ground",
+        "padding": "normal"
+      }
+    },
+    "cta": {
+      "type": "priyuja-cta",
+      "settings": {
+        "heading": "Plan your next Mumbai buying trip",
+        "text": "Message us before you come and tell us what you’re stocking for, or book a video call and order from your shop.",
+        "button_text": "Enquire on WhatsApp",
+        "button_url": "https://wa.me/919112044277",
+        "button_2_text": "Call +91 91120 44277",
+        "button_2_url": "tel:+919112044277",
+        "background": "band",
+        "padding": "spacious"
+      },
+      "blocks": {
+        "cta-1": {
+          "type": "detail",
+          "settings": {
+            "label": "Store",
+            "value": "Old Hanuman Lane, Kalbadevi"
+          }
+        },
+        "cta-2": {
+          "type": "detail",
+          "settings": {
+            "label": "First order",
+            "value": "15 pieces, mix and match"
+          }
+        },
+        "cta-3": {
+          "type": "detail",
+          "settings": {
+            "label": "Price",
+            "value": "From ₹1,000 a saree"
+          }
+        },
+        "cta-4": {
+          "type": "detail",
+          "settings": {
+            "label": "Dispatch",
+            "value": "Within 24 hours, pan-India"
+          }
+        }
+      },
+      "block_order": [
+        "cta-1",
+        "cta-2",
+        "cta-3",
+        "cta-4"
+      ]
+    }
+  },
+  "order": [
+    "announcement",
+    "hero",
+    "visit",
+    "who",
+    "counter",
+    "family",
+    "fabrics",
+    "terms",
+    "how-it-works",
+    "visit-store",
+    "faq",
+    "varanasi",
+    "cta"
+  ]
+}

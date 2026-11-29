@@ -174,10 +174,11 @@
         "layout": "list",
         "columns": "3",
         "numbered": true,
-        "heading": "Every Banarasi weave, under one roof",
-        "intro": "From wedding-grade pure Katan to light everyday drapes — tap any weave to see it in detail, with prices and wholesale terms:",
+        "heading": "Twelve weaves under one roof",
+        "intro": "From wedding-grade pure Katan to light everyday drapes. Open any weave for details, prices and wholesale terms.",
         "background": "ground",
-        "padding": "normal"
+        "padding": "normal",
+        "label": "Every Banarasi weave"
       },
       "blocks": {
         "fabrics-1": {
@@ -283,30 +284,31 @@
     "terms": {
       "type": "priyuja-terms",
       "settings": {
-        "heading": "Retail & wholesale terms",
+        "heading": "Retail and wholesale terms",
         "background": "ground",
-        "padding": "normal"
+        "padding": "normal",
+        "label": "Terms"
       },
       "blocks": {
         "terms-1": {
           "type": "term",
           "settings": {
             "label": "Walk-in retail",
-            "value": "Single pieces welcome, over the counter"
+            "value": "Single pieces, over the counter"
           }
         },
         "terms-2": {
           "type": "term",
           "settings": {
-            "label": "Wholesale MOQ",
-            "value": "15 pieces — mix & match any designs"
+            "label": "Wholesale minimum",
+            "value": "15 pieces, mix and match"
           }
         },
         "terms-3": {
           "type": "term",
           "settings": {
-            "label": "Pricing",
-            "value": "Loom-direct; wholesale from ₹1,000/piece"
+            "label": "Price",
+            "value": "Loom-direct, wholesale from ₹1,000"
           }
         },
         "terms-4": {
@@ -327,7 +329,7 @@
           "type": "term",
           "settings": {
             "label": "Dispatch",
-            "value": "Ready stock within 24 hours, pan-India"
+            "value": "Ready stock in 24 hours, pan-India"
           }
         }
       },
@@ -344,8 +346,8 @@
       "type": "priyuja-steps",
       "settings": {
         "label": "How buying works",
-        "heading": "How Buying Works",
-        "intro": "Whether you visit the Varanasi store or shop with us remotely, here's how it goes from your first message to a saree in hand.",
+        "heading": "In the store or from your shop",
+        "intro": "Whether you visit Luxa Road or buy remotely, this is how it goes from your first message to a saree in hand.",
         "background": "ground",
         "padding": "normal",
         "anchor": "how-it-works"
@@ -355,7 +357,7 @@
           "type": "step",
           "settings": {
             "title": "Message or call us",
-            "text": "Tell us what you're looking for — weave, occasion, budget, and any colour you have in mind.",
+            "text": "Tell us the weave, occasion, budget and any colour you have in mind.",
             "detail": "Reply within 30 min"
           }
         },
@@ -363,15 +365,15 @@
           "type": "step",
           "settings": {
             "title": "Visit or video call",
-            "text": "Come to the Luxa Road store, or see the full collection live on a video call from anywhere.",
-            "detail": "Mon–Sat, 10–8"
+            "text": "Come to the Luxa Road store, or see the full collection live from anywhere.",
+            "detail": "Mon–Sat, 10 am – 8 pm"
           }
         },
         "how-it-works-3": {
           "type": "step",
           "settings": {
-            "title": "Choose & confirm",
-            "text": "Pick your sarees — a single piece or a bulk order — and confirm. Custom colours woven to order.",
+            "title": "Choose and confirm",
+            "text": "Pick a single piece or a bulk order. Custom colours are woven to order.",
             "detail": "GST invoice"
           }
         },
@@ -379,8 +381,8 @@
           "type": "step",
           "settings": {
             "title": "Carry home or ship",
-            "text": "Take it with you from the store, or we dispatch pan-India within 24 hours with tracking.",
-            "detail": "Tracked · pan-India"
+            "text": "Take it from the store, or we dispatch within 24 hours with tracking.",
+            "detail": "Tracked, pan-India"
           }
         }
       },
@@ -402,7 +404,7 @@
           "type": "store",
           "settings": {
             "label": "Visit our store",
-            "name": "Priyuja Banaras, Luxa Road",
+            "name": "Priyuja, Varanasi",
             "address": "D 47/195, 1st Floor, Ramapura, Luxa Rd, Opp PDR Mall, Varanasi, Uttar Pradesh 221010",
             "hours": "Mon–Sat, 10 am – 8 pm",
             "phone": "+91 99215 44277",
@@ -424,7 +426,7 @@
             "label": "Can’t travel?",
             "heading": "Book a video-call buying session",
             "text": "See the full collection live from your shop, pick ready stock or a custom shade, and confirm without coming to Varanasi.",
-            "meta": "Slots Mon–Sat, 10 AM – 8 PM",
+            "meta": "Slots Mon–Sat, 10 am – 8 pm",
             "button_text": "Book a video call",
             "button_url": "https://wa.me/919921544277",
             "button_icon": "video"
@@ -500,13 +502,181 @@
     "cta": {
       "type": "priyuja-cta",
       "settings": {
-        "heading": "Come see the sarees in person",
-        "text": "Visit our Luxa Road store in Varanasi, or message us on WhatsApp to shop by video call — retail or wholesale, we'll look after you either way.",
-        "button_text": "Message on WhatsApp",
+        "heading": "Come and see the weave up close",
+        "text": "Walk in to Priyuja Banaras on Luxa Road, or message us to hold a piece or ask about a custom colour.",
+        "button_text": "Enquire on WhatsApp",
         "button_url": "https://wa.me/919921544277",
         "background": "band",
-        "padding": "spacious"
-      }
+        "padding": "spacious",
+        "button_2_text": "Call +91 99215 44277",
+        "button_2_url": "tel:+919921544277"
+      },
+      "blocks": {
+        "cta-1": {
+          "type": "detail",
+          "settings": {
+            "label": "Store",
+            "value": "Luxa Rd, opp. PDR Mall"
+          }
+        },
+        "cta-2": {
+          "type": "detail",
+          "settings": {
+            "label": "Open",
+            "value": "Mon–Sat, 10 am – 8 pm"
+          }
+        },
+        "cta-3": {
+          "type": "detail",
+          "settings": {
+            "label": "Retail",
+            "value": "Single pieces welcome"
+          }
+        },
+        "cta-4": {
+          "type": "detail",
+          "settings": {
+            "label": "Wholesale",
+            "value": "From 15 pieces"
+          }
+        }
+      },
+      "block_order": [
+        "cta-1",
+        "cta-2",
+        "cta-3",
+        "cta-4"
+      ]
+    },
+    "custom-colour": {
+      "type": "priyuja-shade-card",
+      "settings": {
+        "label": "Custom colour",
+        "heading": "Your colour, woven to order",
+        "intro": "Pick the shade and the zari from our silk shade card, and we weave the design in it at our Varanasi looms. Every shade carries a number, so you can ask for it by number.",
+        "image_caption": "Our silk shade card",
+        "link_text": "Ask for a shade",
+        "link_url": "https://wa.me/919921544277",
+        "background": "ground",
+        "padding": "normal",
+        "anchor": "custom-colour"
+      },
+      "blocks": {
+        "custom-colour-1": {
+          "type": "swatch",
+          "settings": {
+            "number": "1-LL",
+            "color": "#EFE9D3"
+          }
+        },
+        "custom-colour-2": {
+          "type": "swatch",
+          "settings": {
+            "number": "4",
+            "color": "#EBC81E"
+          }
+        },
+        "custom-colour-3": {
+          "type": "swatch",
+          "settings": {
+            "number": "9",
+            "color": "#A2C93E"
+          }
+        },
+        "custom-colour-4": {
+          "type": "swatch",
+          "settings": {
+            "number": "12",
+            "color": "#238E50"
+          }
+        },
+        "custom-colour-5": {
+          "type": "swatch",
+          "settings": {
+            "number": "14",
+            "color": "#8DA54C"
+          }
+        },
+        "custom-colour-6": {
+          "type": "swatch",
+          "settings": {
+            "number": "18",
+            "color": "#EAA2C4"
+          }
+        },
+        "custom-colour-7": {
+          "type": "swatch",
+          "settings": {
+            "number": "21",
+            "color": "#DA3780"
+          }
+        },
+        "custom-colour-8": {
+          "type": "swatch",
+          "settings": {
+            "number": "24",
+            "color": "#DC2A1F"
+          }
+        },
+        "custom-colour-9": {
+          "type": "swatch",
+          "settings": {
+            "number": "27",
+            "color": "#94172A"
+          }
+        },
+        "custom-colour-10": {
+          "type": "swatch",
+          "settings": {
+            "number": "30",
+            "color": "#BBA0DA"
+          }
+        },
+        "custom-colour-11": {
+          "type": "swatch",
+          "settings": {
+            "number": "31-D",
+            "color": "#6E32B4"
+          }
+        },
+        "custom-colour-12": {
+          "type": "swatch",
+          "settings": {
+            "number": "35",
+            "color": "#808899"
+          }
+        },
+        "custom-colour-13": {
+          "type": "swatch",
+          "settings": {
+            "number": "41",
+            "color": "#7E30BC"
+          }
+        },
+        "custom-colour-14": {
+          "type": "swatch",
+          "settings": {
+            "number": "46",
+            "color": "#C62772"
+          }
+        }
+      },
+      "block_order": [
+        "custom-colour-1",
+        "custom-colour-2",
+        "custom-colour-3",
+        "custom-colour-4",
+        "custom-colour-5",
+        "custom-colour-6",
+        "custom-colour-7",
+        "custom-colour-8",
+        "custom-colour-9",
+        "custom-colour-10",
+        "custom-colour-11",
+        "custom-colour-12",
+        "custom-colour-13",
+        "custom-colour-14"
+      ]
     }
   },
   "order": [
@@ -514,6 +684,7 @@
     "hero",
     "intro",
     "advantages",
+    "custom-colour",
     "family",
     "local",
     "fabrics",
