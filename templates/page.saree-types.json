@@ -13,7 +13,8 @@
     "breadcrumb": {
       "type": "priyuja-breadcrumb",
       "settings": {
-        "current_label": "Types of Banarasi sarees"
+        "current_label": "Types of Banarasi sarees",
+        "mid_label": ""
       }
     },
     "intro": {

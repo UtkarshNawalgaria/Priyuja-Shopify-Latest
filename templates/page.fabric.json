@@ -35,11 +35,11 @@
       "type": "priyuja-facts",
       "settings": {
         "source": "fabric",
-        "label": "At a glance",
         "style": "panel",
         "label_position": "top",
         "background": "ground",
-        "padding": "compact"
+        "padding": "none",
+        "points": "Woven in Varanasi\nFirst order 15 pieces\nGST invoice\n24-hour dispatch"
       }
     },
     "about": {

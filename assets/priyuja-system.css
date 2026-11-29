@@ -222,6 +222,10 @@ h4, h5, h6, .h4, .h5, .h6 { font-family: var(--pj-sans); font-weight: 500; lette
 .pj-panel-table { background: var(--pj-paper); border: 1px solid var(--pj-line); border-radius: var(--pj-radius-media); }
 .pj-panel-table .pj-facts li { padding: 24px 28px; }
 .pj-panel-table .pj-facts li:first-child { padding-left: 28px; }
+.pj-facts-foot { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 16px 0 0; border-top: 1px solid var(--pj-line); }
+.pj-panel-table .pj-facts-foot { padding: 16px 28px; }
+.pj-facts-foot li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--pj-ink-2); }
+.pj .pj-facts-foot .pj-ic { width: 16px; height: 16px; color: var(--pj-ink-3); }
 
 /* Lists of items: features, points, pillars */
 .pj-list { --pj-cols: 2; }
